@@ -1,0 +1,547 @@
+.nuwa-doctors-section {
+  width: 100%;
+  background-color: var(--color-white);
+  padding: 92px 28px 104px;
+  overflow: hidden;
+  border-top: 1px solid rgba(var(--rgb-nude), 0.55);
+}
+
+.nuwa-doctors-container {
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+/* Top Split Header Row matching Figma */
+.nuwa-doctors-header {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: end;
+  gap: 48px;
+  margin-bottom: 54px;
+}
+
+.nuwa-doctors-header-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* Matching Signature Nuwa Eyebrow Pill */
+.nuwa-doctors-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px 8px 13px;
+  border-radius: 999px;
+  background: linear-gradient(
+    135deg,
+    var(--color-ivory) 0%,
+    rgba(var(--rgb-nude), 0.52) 100%
+  );
+  border: 1px solid rgba(var(--rgb-gold), 0.72);
+  box-shadow:
+    0 6px 18px rgba(var(--rgb-burgundy), 0.06),
+    inset 0 1px 0 var(--color-white);
+  color: var(--color-burgundy);
+  font-family: var(--font-sans);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(5px);
+}
+
+.nuwa-doctors-pill::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-burgundy);
+  box-shadow: 0 0 0 4px rgba(var(--rgb-gold), 0.42);
+  flex-shrink: 0;
+}
+
+.nuwa-doctors-section.is-inview .nuwa-doctors-pill {
+  animation: nuwaDoctorsFadeUp 0.72s var(--ease-luxury) 0.06s both;
+}
+
+/* Staggered Batica Sans Heading matching Hero & About */
+.nuwa-doctors-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.8vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nuwa-doctors-line {
+  display: block;
+}
+
+.nuwa-doctors-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(24px);
+  filter: blur(8px);
+  will-change: opacity, transform, filter;
+}
+
+.nuwa-doctors-section.is-inview .nuwa-doctors-word {
+  animation: nuwaDoctorsHeadingIn 0.85s var(--ease-luxury) both;
+}
+
+.nuwa-doctors-section.is-inview .nuwa-doctors-word--1 {
+  animation-delay: 0.12s;
+}
+
+.nuwa-doctors-section.is-inview .nuwa-doctors-word--2 {
+  animation-delay: 0.24s;
+}
+
+.nuwa-doctors-section.is-inview .nuwa-doctors-word--3 {
+  animation-delay: 0.36s;
+}
+
+.nuwa-doctors-word--dark {
+  color: var(--color-charcoal);
+}
+
+.nuwa-doctors-word--brand {
+  color: var(--color-burgundy);
+}
+
+.nuwa-doctors-word--accent {
+  position: relative;
+  display: inline-block;
+}
+
+.nuwa-doctors-underline {
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  color: var(--color-gold);
+  pointer-events: none;
+}
+
+.nuwa-doctors-underline-path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.nuwa-doctors-section.is-inview .nuwa-doctors-underline-path {
+  animation: nuwaDoctorsUnderlineDraw 0.72s var(--ease-luxury) 0.72s forwards;
+}
+
+/* Right Intro + Split CTA */
+.nuwa-doctors-header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(5px);
+}
+
+.nuwa-doctors-section.is-inview .nuwa-doctors-header-right {
+  animation: nuwaDoctorsFadeUp 0.78s var(--ease-luxury) 0.24s both;
+}
+
+.nuwa-doctors-intro {
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: rgba(var(--rgb-charcoal), 0.78);
+  max-width: 440px;
+}
+
+.nuwa-doctors-cta-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nuwa-doctors-cta-main {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-burgundy);
+  color: var(--color-gold);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 13px 26px;
+  height: 46px;
+  border-radius: 10px;
+  letter-spacing: 0.01em;
+  box-shadow: 0 10px 24px rgba(var(--rgb-burgundy), 0.16);
+  will-change: transform;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.38s var(--ease-luxury);
+}
+
+.nuwa-doctors-cta-main::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(var(--rgb-gold), 0.26) 50%,
+    transparent 75%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.65s var(--ease-luxury);
+  pointer-events: none;
+}
+
+.nuwa-doctors-cta-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  background-color: var(--color-gold);
+  color: var(--color-burgundy);
+  box-shadow: 0 10px 24px rgba(var(--rgb-burgundy), 0.12);
+  will-change: transform;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.38s var(--ease-luxury);
+}
+
+.nuwa-doctors-cta-arrow svg {
+  transition: transform 0.38s var(--ease-luxury);
+}
+
+.nuwa-doctors-cta-group:hover .nuwa-doctors-cta-main {
+  background-color: var(--color-charcoal);
+  color: var(--color-gold);
+  transform: translateX(3px);
+}
+
+.nuwa-doctors-cta-group:hover .nuwa-doctors-cta-main::after {
+  transform: translateX(120%);
+}
+
+.nuwa-doctors-cta-group:hover .nuwa-doctors-cta-arrow {
+  background-color: var(--color-burgundy);
+  color: var(--color-gold);
+  transform: translateX(-3px);
+}
+
+.nuwa-doctors-cta-group:hover .nuwa-doctors-cta-arrow svg {
+  transform: translate(1.5px, -1.5px) scale(1.06);
+}
+
+.nuwa-doctors-cta-group:active .nuwa-doctors-cta-main {
+  transform: translateX(3px) scale(0.98);
+}
+
+.nuwa-doctors-cta-group:active .nuwa-doctors-cta-arrow {
+  transform: translateX(-3px) scale(0.96);
+}
+
+/* 4-Card Slim Grid: Default fanned 4-card deck that glides smoothly to final positions on scroll */
+.nuwa-doctors-grid {
+  --fan: 1;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  position: relative;
+  padding-top: 12px;
+}
+
+.nuwa-doctor-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transform-origin: center bottom;
+  will-change: transform;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Default fanned 4-card deck transforms driven smoothly by --fan (1 = fanned deck, 0 = final 4-column grid) */
+.nuwa-doctor-card--1 {
+  z-index: 1;
+  transform:
+    translate3d(calc(var(--fan) * 82%), calc(var(--fan) * 44px), 0)
+    rotate(calc(var(--fan) * -12deg))
+    scale(calc(1 - var(--fan) * 0.06));
+}
+
+.nuwa-doctor-card--2 {
+  z-index: 2;
+  transform:
+    translate3d(calc(var(--fan) * 24%), calc(var(--fan) * -8px), 0)
+    rotate(calc(var(--fan) * -4deg))
+    scale(calc(1 - var(--fan) * 0.02));
+}
+
+.nuwa-doctor-card--3 {
+  z-index: 3;
+  transform:
+    translate3d(calc(var(--fan) * -24%), calc(var(--fan) * -8px), 0)
+    rotate(calc(var(--fan) * 4deg))
+    scale(calc(1 - var(--fan) * 0.02));
+}
+
+.nuwa-doctor-card--4 {
+  z-index: 4;
+  transform:
+    translate3d(calc(var(--fan) * -82%), calc(var(--fan) * 44px), 0)
+    rotate(calc(var(--fan) * 12deg))
+    scale(calc(1 - var(--fan) * 0.06));
+}
+
+/* Info text stays clean and gently fades in as cards unfold into place */
+.nuwa-doctor-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  opacity: calc(1 - var(--fan) * 0.65);
+  transition: opacity 0.2s ease;
+}
+
+/* Signature Figma Slim Asymmetric Sweeping Top-Right Rounded Photo Frame */
+.nuwa-doctor-photo-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 3.6;
+  border-radius: 14px 56px 14px 14px;
+  overflow: hidden;
+  background-color: var(--color-ivory);
+  border: 1px solid rgba(var(--rgb-nude), 0.7);
+  margin-bottom: 14px;
+}
+
+.nuwa-doctor-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.nuwa-doctor-name {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--color-charcoal);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.nuwa-doctor-specialty {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-burgundy);
+  line-height: 1.38;
+  margin-bottom: 5px;
+}
+
+.nuwa-doctor-credentials {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: rgba(var(--rgb-charcoal), 0.68);
+  margin-bottom: 8px;
+}
+
+.nuwa-doctor-bio {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  line-height: 1.54;
+  color: rgba(var(--rgb-charcoal), 0.8);
+  margin-bottom: 14px;
+  flex: 1;
+}
+
+.nuwa-doctor-card-footer {
+  padding-top: 11px;
+  border-top: 1px solid var(--color-nude);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.nuwa-doctor-exp-meta {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgba(var(--rgb-charcoal), 0.72);
+  background-color: var(--color-ivory);
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--rgb-nude), 0.9);
+  white-space: nowrap;
+}
+
+.nuwa-doctor-profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-sans);
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--color-burgundy);
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.nuwa-doctor-profile-link span,
+.nuwa-doctor-profile-link svg {
+  transition: transform 0.35s var(--ease-luxury);
+}
+
+.nuwa-doctor-profile-link:hover {
+  color: var(--color-charcoal);
+}
+
+.nuwa-doctor-profile-link:hover span {
+  transform: translateX(2px);
+}
+
+.nuwa-doctor-profile-link:hover svg {
+  transform: translateX(-2px);
+}
+
+/* Keyframes */
+@keyframes nuwaDoctorsFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes nuwaDoctorsHeadingIn {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes nuwaDoctorsUnderlineDraw {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes nuwaDoctorsCardIn {
+  0% {
+    opacity: 0;
+    transform: translateY(32px);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .nuwa-doctors-section {
+    padding: 72px 24px 80px;
+  }
+
+  .nuwa-doctors-header {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 42px;
+  }
+
+  .nuwa-doctors-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .nuwa-doctor-card--1,
+  .nuwa-doctor-card--2,
+  .nuwa-doctor-card--3,
+  .nuwa-doctor-card--4 {
+    transform: none;
+  }
+
+  .nuwa-doctor-info {
+    opacity: 1;
+  }
+
+  .nuwa-doctor-photo-wrap {
+    border-radius: 14px 54px 14px 14px;
+  }
+}
+
+@media (max-width: 580px) {
+  .nuwa-doctors-section {
+    padding: 56px 16px 68px;
+  }
+
+  .nuwa-doctors-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .nuwa-doctor-photo-wrap {
+    border-radius: 16px 68px 16px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nuwa-doctors-pill,
+  .nuwa-doctors-word,
+  .nuwa-doctors-header-right,
+  .nuwa-doctor-card,
+  .nuwa-doctor-info {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+
+  .nuwa-doctors-underline-path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
