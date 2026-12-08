@@ -1,6 +1,10 @@
 .nuwa-doctors-section {
   width: 100%;
   background-color: var(--color-white);
+  background-image: url('../../assets/Doctors&experts.jpeg');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
   padding: 92px 28px 104px;
   overflow: hidden;
   border-top: 1px solid rgba(var(--rgb-nude), 0.55);

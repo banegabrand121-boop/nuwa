@@ -71,20 +71,20 @@ const WhyChooseSection = () => {
 
         {/* Centered Top Header Block */}
         <div className="nuwa-why-header">
-          <span className="nuwa-why-pill">Why Choose Us?</span>
+          <span className="nuwa-why-pill">Explore treatments</span>
 
           <h2 id="nuwa-why-heading" className="nuwa-why-heading">
             <span className="nuwa-why-line">
               <span className="nuwa-why-word nuwa-why-word--dark nuwa-why-word--1">
-                Leading with Heart
+                Evidence-led care for
               </span>
             </span>
             <span className="nuwa-why-line">
               <span className="nuwa-why-word nuwa-why-word--dark nuwa-why-word--2">
-                and
+                hair, skin and
               </span>{' '}
               <span className="nuwa-why-word nuwa-why-word--brand nuwa-why-word--accent nuwa-why-word--3">
-                Expertise
+                confidence.
                 <svg
                   className="nuwa-why-underline"
                   viewBox="0 0 100 12"
