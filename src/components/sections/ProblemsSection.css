@@ -1,0 +1,467 @@
+.nuwa-problems-section {
+  width: 100%;
+  background-color: var(--color-white);
+  padding: 84px 0 92px;
+  border-top: 1px solid rgba(var(--rgb-nude), 0.55);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Centered Section Header matching Nuwa Clinic Typography & Theme */
+.nuwa-problems-header {
+  max-width: 720px;
+  margin: 0 auto 48px;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.nuwa-problems-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px 8px 13px;
+  border-radius: 999px;
+  background-color: var(--color-white);
+  border: 1px solid rgba(var(--rgb-gold), 0.72);
+  box-shadow: 0 6px 18px rgba(var(--rgb-burgundy), 0.07);
+  color: var(--color-burgundy);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(5px);
+}
+
+.nuwa-problems-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-burgundy);
+  box-shadow: 0 0 0 4px rgba(var(--rgb-gold), 0.42);
+  flex-shrink: 0;
+}
+
+.nuwa-problems-section.is-inview .nuwa-problems-eyebrow {
+  animation: nuwaProblemsFadeUp 0.72s var(--ease-luxury) 0.06s both;
+}
+
+.nuwa-problems-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.05rem, 3.8vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.nuwa-problems-line {
+  display: inline-block;
+}
+
+.nuwa-problems-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(7px);
+  will-change: opacity, transform, filter;
+}
+
+.nuwa-problems-section.is-inview .nuwa-problems-word {
+  animation: nuwaProblemsHeadingIn 0.82s var(--ease-luxury) both;
+}
+
+.nuwa-problems-section.is-inview .nuwa-problems-word--1 {
+  animation-delay: 0.12s;
+}
+
+.nuwa-problems-section.is-inview .nuwa-problems-word--2 {
+  animation-delay: 0.24s;
+}
+
+.nuwa-problems-word--dark {
+  color: var(--color-charcoal);
+}
+
+.nuwa-problems-word--brand {
+  color: var(--color-burgundy);
+}
+
+.nuwa-problems-word--accent {
+  position: relative;
+  display: inline-block;
+}
+
+.nuwa-problems-underline {
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 100%;
+  height: 11px;
+  color: var(--color-gold);
+  pointer-events: none;
+}
+
+.nuwa-problems-underline-path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.nuwa-problems-section.is-inview .nuwa-problems-underline-path {
+  animation: nuwaProblemsUnderlineDraw 0.72s var(--ease-luxury) 0.56s forwards;
+}
+
+.nuwa-problems-subcopy {
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: rgba(var(--rgb-charcoal), 0.74);
+  max-width: 560px;
+  opacity: 0;
+  transform: translateY(16px);
+  filter: blur(4px);
+}
+
+.nuwa-problems-section.is-inview .nuwa-problems-subcopy {
+  animation: nuwaProblemsFadeUp 0.76s var(--ease-luxury) 0.28s both;
+}
+
+/* Full-Width Marquee Shell with ONLY Left & Right Soft White Fade */
+.nuwa-problems-marquee-shell {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+  background-color: var(--color-white);
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 9%,
+    #000 91%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 9%,
+    #000 91%,
+    transparent 100%
+  );
+}
+
+/* Pure white edge overlays reinforce silky left/right fade across all browsers */
+.nuwa-problems-marquee-shell::before,
+.nuwa-problems-marquee-shell::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(64px, 11vw, 180px);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.nuwa-problems-marquee-shell::before {
+  left: 0;
+  background: linear-gradient(
+    90deg,
+    var(--color-white) 0%,
+    rgba(var(--rgb-white), 0.85) 38%,
+    rgba(var(--rgb-white), 0) 100%
+  );
+}
+
+.nuwa-problems-marquee-shell::after {
+  right: 0;
+  background: linear-gradient(
+    270deg,
+    var(--color-white) 0%,
+    rgba(var(--rgb-white), 0.85) 38%,
+    rgba(var(--rgb-white), 0) 100%
+  );
+}
+
+.nuwa-problems-row {
+  width: 100%;
+  overflow: hidden;
+  padding: 10px 0;
+}
+
+.nuwa-problems-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+}
+
+/* Row 1: Smooth Continuous Left -> Right Loop */
+.nuwa-problems-track--ltr {
+  animation: nuwaProblemsLoopLTR 44s linear infinite;
+}
+
+/* Row 2: Smooth Continuous Right -> Left Loop */
+.nuwa-problems-track--rtl {
+  animation: nuwaProblemsLoopRTL 46s linear infinite;
+}
+
+.nuwa-problems-row:hover .nuwa-problems-track {
+  animation-play-state: paused;
+}
+
+.nuwa-problems-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Stadium Pill Card matching Reference Proportions & Nuwa Clinic Brand Palette */
+.nuwa-problem-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 268px;
+  min-height: 76px;
+  padding: 14px 28px 14px 18px;
+  margin-right: 18px;
+  border-radius: 999px;
+  background-color: var(--color-white);
+  border: 1px solid rgba(var(--rgb-nude), 0.95);
+  box-shadow:
+    0 8px 24px rgba(var(--rgb-burgundy), 0.055),
+    0 1px 3px rgba(var(--rgb-charcoal), 0.03);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    transform 0.32s var(--ease-luxury),
+    border-color 0.28s ease,
+    box-shadow 0.32s var(--ease-luxury),
+    background-color 0.28s ease;
+}
+
+.nuwa-problem-pill:hover {
+  transform: translateY(-2px);
+  background-color: var(--color-white);
+  border-color: rgba(var(--rgb-gold), 0.92);
+  box-shadow:
+    0 14px 30px rgba(var(--rgb-burgundy), 0.11),
+    0 2px 6px rgba(var(--rgb-charcoal), 0.04);
+}
+
+.nuwa-problem-pill-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--color-ivory);
+  border: 1px solid rgba(var(--rgb-gold), 0.62);
+  color: var(--color-burgundy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition:
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    color 0.28s ease,
+    transform 0.32s var(--ease-luxury);
+}
+
+.nuwa-problem-pill:hover .nuwa-problem-pill-icon {
+  background-color: var(--color-burgundy);
+  border-color: var(--color-burgundy);
+  color: var(--color-gold);
+  transform: scale(1.05);
+}
+
+.nuwa-problem-pill-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.nuwa-problem-pill-title {
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--color-charcoal);
+  transition: color 0.25s ease;
+}
+
+.nuwa-problem-pill:hover .nuwa-problem-pill-title {
+  color: var(--color-burgundy);
+}
+
+.nuwa-problem-pill-tag {
+  font-family: var(--font-sans);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: rgba(var(--rgb-burgundy), 0.65);
+}
+
+/* Seamless GPU-Composited Marquee Keyframes */
+@keyframes nuwaProblemsLoopLTR {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes nuwaProblemsLoopRTL {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes nuwaProblemsFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes nuwaProblemsHeadingIn {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(7px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes nuwaProblemsUnderlineDraw {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .nuwa-problems-section {
+    padding: 68px 0 76px;
+  }
+
+  .nuwa-problems-header {
+    margin-bottom: 38px;
+  }
+
+  .nuwa-problem-pill {
+    min-width: 236px;
+    min-height: 68px;
+    padding: 12px 24px 12px 15px;
+    margin-right: 14px;
+    gap: 12px;
+  }
+
+  .nuwa-problem-pill-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .nuwa-problem-pill-title {
+    font-size: 0.96rem;
+  }
+}
+
+@media (max-width: 580px) {
+  .nuwa-problems-section {
+    padding: 56px 0 64px;
+  }
+
+  .nuwa-problems-header {
+    margin-bottom: 30px;
+    padding: 0 18px;
+  }
+
+  .nuwa-problems-marquee-shell {
+    gap: 8px;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 7%,
+      #000 93%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 7%,
+      #000 93%,
+      transparent 100%
+    );
+  }
+
+  .nuwa-problem-pill {
+    min-width: 212px;
+    min-height: 62px;
+    padding: 10px 20px 10px 13px;
+    margin-right: 12px;
+    gap: 10px;
+  }
+
+  .nuwa-problem-pill-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .nuwa-problem-pill-title {
+    font-size: 0.9rem;
+  }
+
+  .nuwa-problem-pill-tag {
+    font-size: 0.62rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nuwa-problems-eyebrow,
+  .nuwa-problems-word,
+  .nuwa-problems-subcopy {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .nuwa-problems-underline-path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .nuwa-problems-track--ltr,
+  .nuwa-problems-track--rtl {
+    animation: none;
+  }
+}

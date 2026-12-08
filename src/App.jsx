@@ -3,6 +3,7 @@ import { Header, Hero, Footer } from './components/common';
 import AboutSection from './components/sections/AboutSection';
 import DoctorsSection from './components/sections/DoctorsSection';
 import WhyChooseSection from './components/sections/WhyChooseSection';
+import ProblemsSection from './components/sections/ProblemsSection';
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
         <AboutSection />
         <DoctorsSection />
         <WhyChooseSection />
+        <ProblemsSection />
       </main>
       <Footer />
     </div>
