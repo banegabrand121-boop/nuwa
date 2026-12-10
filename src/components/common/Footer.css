@@ -3,14 +3,14 @@
   width: 100%;
   padding: 136px 28px 64px;
   overflow: hidden;
-  background-color: var(--color-white);
+  background-color: #ffffff;
   background-image: linear-gradient(
-    180deg,
-    rgba(var(--rgb-burgundy), 0.56) 0%,
-    rgba(var(--rgb-burgundy), 0.34) 36%,
-    rgba(var(--rgb-burgundy), 0.14) 68%,
-    rgba(var(--rgb-burgundy), 0.03) 90%,
-    var(--color-white) 100%
+    to bottom,
+    #531422 0%,
+    rgba(83, 20, 34, 0.88) 25%,
+    rgba(83, 20, 34, 0.48) 55%,
+    rgba(83, 20, 34, 0.14) 82%,
+    #ffffff 100%
   );
 }
 

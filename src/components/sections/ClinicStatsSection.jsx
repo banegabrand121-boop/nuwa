@@ -38,7 +38,6 @@ const CLINIC_STATS = [
 
 const ClinicStatsSection = () => {
   const sectionRef = useRef(null);
-  const bgRef = useRef(null);
   const [isInView, setIsInView] = useState(false);
   const [counts, setCounts] = useState(() => CLINIC_STATS.map(() => 0));
 
@@ -59,52 +58,6 @@ const ClinicStatsSection = () => {
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
-
-  // Smooth scroll-linked parallax for full-width background image
-  useEffect(() => {
-    const sectionEl = sectionRef.current;
-    const bgEl = bgRef.current;
-    if (!sectionEl || !bgEl) return;
-
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReduced) {
-      bgEl.style.setProperty('--stats-parallax-y', '0px');
-      return;
-    }
-
-    let rafId = null;
-
-    const updateParallax = () => {
-      rafId = null;
-      const rect = sectionEl.getBoundingClientRect();
-      const vh = window.innerHeight || 900;
-      // Normalized progress from -1 (below viewport) to 1 (above viewport)
-      const centerOffset = (rect.top + rect.height / 2 - vh / 2) / vh;
-      const clamped = Math.max(-1.2, Math.min(1.2, centerOffset));
-      const shiftPx = clamped * -64;
-      bgEl.style.setProperty('--stats-parallax-y', `${shiftPx.toFixed(2)}px`);
-    };
-
-    const onScroll = () => {
-      if (rafId === null) {
-        rafId = requestAnimationFrame(updateParallax);
-      }
-    };
-
-    updateParallax();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (rafId !== null) cancelAnimationFrame(rafId);
-    };
   }, []);
 
   // Smooth count-up animation replays every time section enters view (matching Hero)
@@ -153,10 +106,8 @@ const ClinicStatsSection = () => {
       className={`nuwa-stats-section ${isInView ? 'is-inview' : ''}`}
       aria-labelledby="nuwa-stats-heading"
     >
-      {/* Full-Width Scroll-Linked Parallax Background Image */}
-      <div ref={bgRef} className="nuwa-stats-parallax-bg" aria-hidden="true" />
+      <div className="nuwa-stats-parallax-bg" aria-hidden="true" />
       <div className="nuwa-stats-overlay" aria-hidden="true" />
-      <div className="nuwa-stats-glow" aria-hidden="true" />
 
       {/* Content Aligned Strictly to Top Header Container (max-width: 1220px) */}
       <div className="nuwa-stats-container">

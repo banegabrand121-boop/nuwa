@@ -2,53 +2,29 @@
   position: relative;
   width: 100%;
   overflow: hidden;
+  clip-path: inset(0);
   padding: 96px 28px 104px;
   background-color: var(--color-burgundy);
   color: var(--color-white);
   isolation: isolate;
 }
 
-/* Full-Width Scroll-Linked Parallax Background Image */
 .nuwa-stats-parallax-bg {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -18%;
-  height: 136%;
-  background-image: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=2000&q=85');
+  position: fixed;
+  inset: 0;
+  background-image: url('../../assets/homeparalleximges.png');
   background-position: center center;
   background-size: cover;
   background-repeat: no-repeat;
-  transform: translate3d(0, var(--stats-parallax-y, 0px), 0);
-  will-change: transform;
   z-index: -3;
-}
-
-/* Deep Nuwa Clinic Burgundy & Charcoal Atmospheric Overlay */
-.nuwa-stats-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    125deg,
-    rgba(var(--rgb-burgundy), 0.93) 0%,
-    rgba(var(--rgb-charcoal), 0.88) 54%,
-    rgba(var(--rgb-burgundy), 0.84) 100%
-  );
-  z-index: -2;
   pointer-events: none;
 }
 
-/* Soft Champagne-Gold Top-Right Ambient Light matching Figma Reference */
-.nuwa-stats-glow {
+.nuwa-stats-overlay {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    62% 72% at 92% 14%,
-    rgba(var(--rgb-gold), 0.2) 0%,
-    rgba(var(--rgb-gold), 0.06) 42%,
-    transparent 74%
-  );
-  z-index: -1;
+  background-color: rgb(93 24 39 / 51%);
+  z-index: -2;
   pointer-events: none;
 }
 
@@ -194,11 +170,10 @@
   flex-direction: column;
   align-items: flex-start;
   padding: 4px 26px 32px 24px;
-  border-left: 1px solid rgba(var(--rgb-gold), 0.26);
+  border-left: 1px solid rgba(var(--rgb-gold), 0.85);
   opacity: 0;
   transform: translateY(28px);
   filter: blur(5px);
-  transition: border-left-color 0.32s ease;
 }
 
 /* Ascending diagonal step offsets matching Figma staircase */
@@ -236,10 +211,6 @@
 
 .nuwa-stats-section.is-inview .nuwa-stat-step--4 {
   animation-delay: 0.54s;
-}
-
-.nuwa-stat-step:hover {
-  border-left-color: rgba(var(--rgb-gold), 0.85);
 }
 
 /* Glowing Accent Dot + Uppercase Index Meta Row */
@@ -442,6 +413,6 @@
   }
 
   .nuwa-stats-parallax-bg {
-    transform: none;
+    position: absolute;
   }
 }
