@@ -15,7 +15,7 @@ const NAV_LINKS = [
   { label: 'Home', href: '/', compactVisible: true },
   { label: 'About Us', href: '/about', compactVisible: true },
   { label: 'Treatments', href: '/treatments', hasDropdown: true, compactVisible: true },
-  { label: 'Blogs', href: '/blogs', compactVisible: false },
+  { label: 'Blogs', href: '/blogs', compactVisible: true },
   { label: 'Contact Us', href: '/contact', compactVisible: true },
 ];
 
@@ -236,7 +236,7 @@ const Header = ({ activePath = '/' }) => {
           <a href="/" className="nuwa-drawer-link" aria-current={activePath === '/' ? 'page' : undefined} onClick={() => setMobileMenuOpen(false)}>
             Home
           </a>
-          <a href="/about" className="nuwa-drawer-link" onClick={() => setMobileMenuOpen(false)}>
+          <a href="/about" className="nuwa-drawer-link" aria-current={activePath === '/about' ? 'page' : undefined} onClick={() => setMobileMenuOpen(false)}>
             About Us
           </a>
 
@@ -272,7 +272,7 @@ const Header = ({ activePath = '/' }) => {
             </div>
           </div>
 
-          <a href="/blogs" className="nuwa-drawer-link" onClick={() => setMobileMenuOpen(false)}>
+          <a href="/blogs" className="nuwa-drawer-link" aria-current={activePath === '/blogs' ? 'page' : undefined} onClick={() => setMobileMenuOpen(false)}>
             Blogs
           </a>
           <a href="/contact" className="nuwa-drawer-link" aria-current={activePath === '/contact' ? 'page' : undefined} onClick={() => setMobileMenuOpen(false)}>
