@@ -117,24 +117,27 @@ const ProblemsSection = () => {
             <span className="nuwa-problems-word nuwa-problems-word--dark nuwa-problems-word--1">
               Concerns We
             </span>{' '}
-            <span className="nuwa-problems-word nuwa-problems-word--brand nuwa-problems-word--accent nuwa-problems-word--2">
-              Clinically Solve
-              <svg
-                className="nuwa-problems-underline"
-                viewBox="0 0 100 12"
-                fill="none"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <path
-                  className="nuwa-problems-underline-path"
-                  d="M2 9C25 3 75 3 98 9"
-                  pathLength="100"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-              </svg>
+            <span className="nuwa-problems-word nuwa-problems-word--brand nuwa-problems-word--2">
+              Clinically{' '}
+              <span className="nuwa-problems-word--accent">
+                Solve
+                <svg
+                  className="nuwa-problems-underline"
+                  viewBox="0 0 100 12"
+                  fill="none"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    className="nuwa-problems-underline-path"
+                    d="M2 9C25 3 75 3 98 9"
+                    pathLength="100"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
             </span>
           </span>
         </h2>

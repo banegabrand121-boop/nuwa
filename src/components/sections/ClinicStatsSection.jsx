@@ -121,24 +121,26 @@ const ClinicStatsSection = () => {
               </span>
             </span>
             <span className="nuwa-stats-line">
-              <span className="nuwa-stats-word nuwa-stats-word--gold nuwa-stats-word--accent nuwa-stats-word--2">
-                measurable care.
-                <svg
-                  className="nuwa-stats-underline"
-                  viewBox="0 0 100 12"
-                  fill="none"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    className="nuwa-stats-underline-path"
-                    d="M2 9C25 3 75 3 98 9"
-                    pathLength="100"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                  />
-                </svg>
+              <span className="nuwa-stats-word nuwa-stats-word--gold nuwa-stats-word--2">
+                <span className="nuwa-stats-word--accent">
+                  measurable
+                  <svg
+                    className="nuwa-stats-underline"
+                    viewBox="0 0 100 12"
+                    fill="none"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      className="nuwa-stats-underline-path"
+                      d="M2 9C25 3 75 3 98 9"
+                      pathLength="100"
+                      stroke="currentColor"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </span>{' '}care.
               </span>
             </span>
           </h2>

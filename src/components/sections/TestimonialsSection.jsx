@@ -124,12 +124,13 @@ export default function TestimonialsSection() {
                 Patient stories from
               </span>{' '}
               <span className="nuwa-doctors-word nuwa-doctors-word--brand nuwa-doctors-word--2">
+                thoughtful care{' '}
                 <span className="nuwa-doctors-word--accent">
-                  thoughtful care journeys.
+                  journeys
                   <svg className="nuwa-doctors-underline" viewBox="0 0 100 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
                     <path className="nuwa-doctors-underline-path" d="M2 9C25 3 75 3 98 9" pathLength="100" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
                   </svg>
-                </span>
+                </span>.
               </span>
             </h2>
           </div>

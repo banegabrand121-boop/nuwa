@@ -81,24 +81,27 @@ const DoctorsSection = () => {
                 <span className="nuwa-doctors-word nuwa-doctors-word--dark nuwa-doctors-word--2">
                   with a
                 </span>{' '}
-                <span className="nuwa-doctors-word nuwa-doctors-word--brand nuwa-doctors-word--accent nuwa-doctors-word--3">
-                  patient-first lens.
-                  <svg
-                    className="nuwa-doctors-underline"
-                    viewBox="0 0 100 12"
-                    fill="none"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      className="nuwa-doctors-underline-path"
-                      d="M2 9C25 3 75 3 98 9"
-                      pathLength="100"
-                      stroke="currentColor"
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                    />
-                  </svg>
+                <span className="nuwa-doctors-word nuwa-doctors-word--brand nuwa-doctors-word--3">
+                  patient-first{' '}
+                  <span className="nuwa-doctors-word--accent">
+                    lens
+                    <svg
+                      className="nuwa-doctors-underline"
+                      viewBox="0 0 100 12"
+                      fill="none"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        className="nuwa-doctors-underline-path"
+                        d="M2 9C25 3 75 3 98 9"
+                        pathLength="100"
+                        stroke="currentColor"
+                        strokeWidth="3"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </span>.
                 </span>
               </span>
             </h2>

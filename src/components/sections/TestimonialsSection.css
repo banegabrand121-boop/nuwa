@@ -204,6 +204,11 @@
 
   .nuwa-testimonials-header {
     margin-bottom: 22px;
+    text-align: center;
+  }
+
+  .nuwa-testimonials-header :is(.nuwa-doctors-header-left, .nuwa-doctors-header-right) {
+    align-items: center;
   }
 
   .nuwa-testimonial-card {

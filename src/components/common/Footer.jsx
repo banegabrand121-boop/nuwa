@@ -126,8 +126,9 @@ const Footer = () => {
           <div className="nuwa-footer-links-cell">
             <div className="nuwa-footer-col nuwa-footer-col--bordered nuwa-footer-col--hide-mobile">
               <h3 className="nuwa-footer-col-title">
+                Quick{' '}
                 <span className="nuwa-footer-col-title-text">
-                  Quick links
+                  links
                   <FooterHeadingUnderline />
                 </span>
               </h3>

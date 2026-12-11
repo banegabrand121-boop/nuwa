@@ -1,0 +1,297 @@
+.nuwa-hair-skin {
+  padding: clamp(56px, 6vw, 92px) 28px;
+  overflow: hidden;
+  background: var(--color-white);
+  border-top: 1px solid rgba(var(--rgb-nude), 0.55);
+}
+
+.nuwa-hair-skin-container {
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.nuwa-hair-skin-header {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  margin-bottom: 36px;
+  text-align: center;
+}
+
+.nuwa-hair-skin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 14px;
+  border: 1px solid rgba(var(--rgb-gold), 0.72);
+  border-radius: 999px;
+  background: var(--color-ivory);
+  color: var(--color-burgundy);
+  font: 700 0.72rem/1.1 var(--font-sans);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.nuwa-hair-skin-pill::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-burgundy);
+  box-shadow: 0 0 0 3px rgba(var(--rgb-gold), 0.4);
+}
+
+.nuwa-hair-skin-header h2 {
+  font: 700 clamp(2.1rem, 3.9vw, 3.4rem)/1.08 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.nuwa-hair-skin-header h2 > span:first-child {
+  display: block;
+}
+
+.nuwa-hair-skin-accent {
+  color: var(--color-burgundy);
+}
+
+.nuwa-hair-skin-underlined-word {
+  position: relative;
+  display: inline-block;
+}
+
+.nuwa-hair-skin-cta {
+  margin-top: 8px;
+  border-radius: 10px;
+}
+
+.nuwa-hair-skin-cta:focus-visible {
+  outline: 2px solid var(--color-burgundy);
+  outline-offset: 4px;
+}
+
+.nuwa-hair-skin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    'hair-fall photo acne'
+    'transplant photo acne-scars';
+  grid-auto-rows: minmax(228px, 1fr);
+  gap: 12px;
+  padding: 12px;
+  border-radius: 20px;
+  background: var(--color-nude);
+}
+
+.nuwa-hair-skin-photo {
+  grid-area: photo;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: 16px;
+  background: var(--color-ivory);
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+.nuwa-hair-skin-card {
+  --card-inset: clamp(16px, 2vw, 24px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  min-width: 0;
+  gap: 13px;
+  overflow: hidden;
+  border: 1px solid rgba(var(--rgb-burgundy), 0.16);
+  border-radius: 14px;
+  background: var(--color-white);
+  box-shadow: 0 4px 12px rgba(var(--rgb-burgundy), 0.055);
+}
+
+.nuwa-hair-skin-card:nth-of-type(1) { grid-area: hair-fall; }
+.nuwa-hair-skin-card:nth-of-type(2) { grid-area: transplant; }
+.nuwa-hair-skin-card:nth-of-type(3) { grid-area: acne; }
+.nuwa-hair-skin-card:nth-of-type(4) { grid-area: acne-scars; }
+
+.nuwa-hair-skin-card-heading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: var(--card-inset) var(--card-inset) 0;
+}
+
+.nuwa-hair-skin-category {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--color-burgundy);
+  font: 700 0.66rem/1.2 var(--font-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.nuwa-hair-skin-icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--color-burgundy);
+  color: var(--color-gold);
+}
+
+.nuwa-hair-skin-card h3 {
+  font: 700 clamp(1.14rem, 1.75vw, 1.5rem)/1.17 var(--font-display);
+  color: var(--color-charcoal);
+}
+
+.nuwa-hair-skin-card-copy {
+  padding: 0 var(--card-inset) 3px;
+  color: rgba(var(--rgb-charcoal), 0.8);
+  font: 400 0.92rem/1.56 var(--font-sans);
+}
+
+.nuwa-hair-skin-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 13px;
+  padding: 10px var(--card-inset);
+  border-top: 1px solid var(--color-nude);
+  background: var(--color-ivory);
+  color: var(--color-burgundy);
+  font: 500 0.73rem/1.35 var(--font-sans);
+}
+
+.nuwa-hair-skin-topics li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.nuwa-hair-skin-topics li::before {
+  content: '';
+  flex: 0 0 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-burgundy);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nuwa-hair-skin :is(.nuwa-hair-skin-pill, h2, .nuwa-hair-skin-grid) {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(5px);
+    transition: opacity 0.72s var(--ease-luxury), transform 0.72s var(--ease-luxury), filter 0.72s var(--ease-luxury);
+  }
+
+  .nuwa-hair-skin.is-inview :is(.nuwa-hair-skin-pill, h2, .nuwa-hair-skin-grid) {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .nuwa-hair-skin.is-inview h2 {
+    transition-delay: 0.1s;
+  }
+
+  .nuwa-hair-skin.is-inview .nuwa-doctors-underline-path {
+    animation: nuwaDoctorsUnderlineDraw 0.72s var(--ease-luxury) 0.55s forwards;
+  }
+
+  .nuwa-hair-skin.is-inview .nuwa-hair-skin-grid {
+    transition-delay: 0.2s;
+  }
+}
+
+@media (max-width: 860px) {
+  .nuwa-hair-skin-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: 'photo photo' 'hair-fall transplant' 'acne acne-scars';
+    grid-auto-rows: auto;
+  }
+
+  .nuwa-hair-skin-photo {
+    height: auto;
+    max-height: 360px;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 640px) {
+  .nuwa-hair-skin {
+    padding: 40px 0;
+  }
+
+  .nuwa-hair-skin-header {
+    gap: 12px;
+    margin-bottom: 22px;
+    padding-inline: 16px;
+  }
+
+  .nuwa-hair-skin-header h2 {
+    font-size: clamp(1.65rem, 5.4vw, 2rem);
+    font-weight: 600;
+  }
+
+  .nuwa-hair-skin-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'photo' 'hair-fall' 'transplant' 'acne' 'acne-scars';
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 0;
+  }
+
+  .nuwa-hair-skin-photo {
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+  }
+
+  .nuwa-hair-skin-card {
+    --card-inset: 14px;
+    gap: 10px;
+    border-radius: 12px;
+  }
+
+  .nuwa-hair-skin-card-heading {
+    gap: 10px;
+  }
+
+  .nuwa-hair-skin-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .nuwa-hair-skin-card h3 {
+    font-size: 1.08rem;
+    font-weight: 600;
+  }
+
+  .nuwa-hair-skin-card-copy {
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 640px) and (min-height: 480px) and (prefers-reduced-motion: no-preference) {
+  .nuwa-hair-skin {
+    overflow: clip;
+  }
+
+  .nuwa-hair-skin-grid {
+    /* Let sticky cards share the whole stack as their containing block. */
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 36px;
+  }
+
+  .nuwa-hair-skin-card {
+    position: sticky;
+    top: calc(72px + var(--stack-index, 0) * 8px);
+    z-index: calc(1 + var(--stack-index, 0));
+    flex-shrink: 0;
+    box-shadow: 0 8px 18px rgba(var(--rgb-burgundy), 0.12);
+  }
+
+  .nuwa-hair-skin-card:nth-of-type(2) { --stack-index: 1; }
+  .nuwa-hair-skin-card:nth-of-type(3) { --stack-index: 2; }
+  .nuwa-hair-skin-card:nth-of-type(4) { --stack-index: 3; }
+}
