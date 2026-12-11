@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import firstDoctorPhoto from '../../assets/doc1.png';
+import secondDoctorPhoto from '../../assets/doc2.png';
 import './DoctorsSection.css';
 
 const DOCTORS = [
@@ -10,8 +12,7 @@ const DOCTORS = [
     bio: 'Dr. Sharma combines detailed scalp analysis with evidence-led care to create tailored treatment plans for lasting confidence.',
     experience: '14+ years',
     profileUrl: '/doctors/dr-sarita-sharma',
-    image:
-      'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=720&q=85',
+    image: firstDoctorPhoto,
   },
   {
     name: 'Dr. Anirudh Mehra',
@@ -20,28 +21,7 @@ const DOCTORS = [
     bio: 'Dr. Mehra focuses on advanced, minimal-downtime skin procedures for modern, patient-first outcomes.',
     experience: '11+ years',
     profileUrl: '/doctors/dr-anirudh-mehra',
-    image:
-      'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=720&q=85',
-  },
-  {
-    name: 'Dr. Nisha Kapoor',
-    specialty: 'Acne management and facial aesthetics',
-    credentials: 'MBBS, DNB Dermatology',
-    bio: 'Dr. Kapoor blends medical expertise with aesthetic precision to help patients achieve healthy, balanced skin.',
-    experience: '9+ years',
-    profileUrl: '/doctors/dr-nisha-kapoor',
-    image:
-      'https://images.unsplash.com/photo-1651008376811-b90baee60c1f?auto=format&fit=crop&w=720&q=85',
-  },
-  {
-    name: 'Dr. Vikram Verma',
-    specialty: 'Aesthetic injectables & anti-aging care',
-    credentials: 'MD (Dermatology), Aesthetic Medicine',
-    bio: 'Dr. Verma specializes in subtle, anatomically guided facial rejuvenation focused on natural, balanced clinical results.',
-    experience: '12+ years',
-    profileUrl: '/doctors/dr-vikram-verma',
-    image:
-      'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=720&q=85',
+    image: secondDoctorPhoto,
   },
 ];
 
@@ -49,72 +29,33 @@ const DoctorsSection = () => {
   const sectionRef = useRef(null);
   const gridRef = useRef(null);
   const [isInView, setIsInView] = useState(false);
+  const [isGridInView, setIsGridInView] = useState(false);
 
   useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') {
+    const section = sectionRef.current;
+    const grid = gridRef.current;
+    if (!section || !grid || typeof IntersectionObserver === 'undefined') {
       setIsInView(true);
+      setIsGridInView(true);
       return;
     }
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsInView(entry.isIntersecting);
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.target === section) {
+            setIsInView(entry.isIntersecting);
+          } else {
+            setIsGridInView(entry.isIntersecting);
+          }
+        }
       },
       { threshold: 0.14 }
     );
 
-    observer.observe(el);
+    observer.observe(section);
+    observer.observe(grid);
     return () => observer.disconnect();
-  }, []);
-
-  // Scroll-linked fan-out: cards start fanned/tilted together and glide into their exact 3-column positions as you scroll
-  useEffect(() => {
-    const gridEl = gridRef.current;
-    if (!gridEl) return;
-
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReduced) {
-      gridEl.style.setProperty('--fan', '0');
-      return;
-    }
-
-    let rafId = null;
-
-    const updateFanProgress = () => {
-      rafId = null;
-      const rect = gridEl.getBoundingClientRect();
-      const vh = window.innerHeight || 900;
-
-      // Start fanned (1) when grid enters near bottom of viewport; fully settled (0) by upper-middle of viewport
-      const startY = vh * 0.92;
-      const endY = vh * 0.34;
-      const raw = (rect.top - endY) / (startY - endY);
-      const clamped = Math.max(0, Math.min(1, raw));
-      // Smooth ease-in-out curve for luxury feel
-      const eased = clamped * clamped * (3 - 2 * clamped);
-      gridEl.style.setProperty('--fan', eased.toFixed(4));
-    };
-
-    const onScroll = () => {
-      if (rafId === null) {
-        rafId = requestAnimationFrame(updateFanProgress);
-      }
-    };
-
-    updateFanProgress();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (rafId !== null) cancelAnimationFrame(rafId);
-    };
   }, []);
 
   return (
@@ -178,13 +119,9 @@ const DoctorsSection = () => {
           </div>
         </div>
 
-        {/* 3-Card Grid: Starts fanned like a 3-card deck and glides into 3 columns on scroll */}
-        <div ref={gridRef} className="nuwa-doctors-grid" style={{ '--fan': 1 }}>
-          {DOCTORS.map((doc, index) => (
-            <article
-              key={doc.name}
-              className={`nuwa-doctor-card nuwa-doctor-card--${index + 1}`}
-            >
+        <div ref={gridRef} className={`nuwa-doctors-grid${isGridInView ? ' is-inview' : ''}`}>
+          {DOCTORS.map((doc) => (
+            <article key={doc.name} className="nuwa-doctor-card">
               <a
                 href={doc.profileUrl}
                 className="nuwa-doctor-photo-wrap"
@@ -199,9 +136,11 @@ const DoctorsSection = () => {
               </a>
 
               <div className="nuwa-doctor-info">
-                <h3 className="nuwa-doctor-name">{doc.name}</h3>
-                <p className="nuwa-doctor-specialty">{doc.specialty}</p>
-                <p className="nuwa-doctor-credentials">{doc.credentials}</p>
+                <div className="nuwa-doctor-identity">
+                  <h3 className="nuwa-doctor-name">{doc.name}</h3>
+                  <p className="nuwa-doctor-specialty">{doc.specialty}</p>
+                  <p className="nuwa-doctor-credentials">{doc.credentials}</p>
+                </div>
                 <p className="nuwa-doctor-bio">{doc.bio}</p>
 
                 <div className="nuwa-doctor-card-footer">

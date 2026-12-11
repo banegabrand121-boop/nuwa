@@ -19,7 +19,7 @@
   position: absolute;
   top: 6px;
   left: 50%;
-  transform: translateX(-50%) translateY(20px);
+  transform: translateX(-50%);
   width: 100%;
   text-align: center;
   font-family: var(--font-display);
@@ -32,13 +32,43 @@
   pointer-events: none;
   user-select: none;
   z-index: 1;
-  opacity: 0;
-  transition: opacity 0.85s var(--ease-luxury), transform 0.85s var(--ease-luxury);
 }
 
-.nuwa-footer-section.is-inview .nuwa-footer-watermark {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
+.nuwa-footer-watermark-letter {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nuwa-footer-watermark {
+    clip-path: inset(-0.12em 0);
+  }
+
+  .nuwa-footer-watermark-letter {
+    opacity: 0;
+  }
+
+  .nuwa-footer-section.is-inview .nuwa-footer-watermark-letter {
+    animation: nuwaFooterLetterRise 0.9s var(--ease-luxury)
+      calc(45ms + var(--letter-index) * 48ms) both;
+  }
+}
+
+@keyframes nuwaFooterLetterRise {
+  from {
+    opacity: 0;
+    transform: translateY(90%) rotate(7deg);
+    filter: blur(6px);
+  }
+  75% {
+    opacity: 1;
+    transform: translateY(-4%);
+    filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
 }
 
 /* Main Floating Pure White Card matching Figma Footer */
@@ -447,6 +477,11 @@
     padding: 96px 18px 44px;
   }
 
+  .nuwa-footer-watermark {
+    top: 18px;
+    font-size: 13vw;
+  }
+
   .nuwa-footer-top-grid,
   .nuwa-footer-mid-grid {
     grid-template-columns: 1fr;
@@ -466,41 +501,99 @@
 }
 
 @media (max-width: 640px) {
+  .nuwa-footer-section {
+    padding: 0;
+    background: none;
+    border-top: 1px solid var(--color-nude);
+    text-align: center;
+  }
+
+  .nuwa-footer-watermark {
+    display: none;
+  }
+
+  .nuwa-footer-card {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .nuwa-footer-brand-cell {
+    align-items: center;
+    gap: 16px;
+    padding: 24px 20px 20px;
+  }
+
+  .nuwa-footer-desc {
+    max-width: 40ch;
+  }
+
+  .nuwa-footer-socials {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .nuwa-social-btn {
+    width: 44px;
+    height: 44px;
+  }
+
   .nuwa-footer-links-cell {
-    grid-template-columns: 1fr 1fr;
-    gap: 28px 20px;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 22px 20px;
   }
 
   .nuwa-footer-col {
+    min-width: 0;
     padding: 0;
   }
 
-  .nuwa-footer-col--bordered {
-    border-right: none;
+  .nuwa-footer-col--hide-mobile {
+    display: none;
   }
 
-  .nuwa-footer-links-cell > div:last-child {
-    grid-column: 1 / -1;
+  .nuwa-footer-col-title {
+    margin-bottom: 12px;
+  }
+
+  .nuwa-footer-link {
+    min-height: 44px;
+    justify-content: center;
+    gap: 6px;
+    overflow-wrap: anywhere;
+  }
+
+  .nuwa-footer-link-arrow {
+    color: var(--color-burgundy);
+  }
+
+  .nuwa-footer-link-inner svg {
+    flex-shrink: 0;
   }
 
   .nuwa-footer-bottom {
-    padding: 18px 22px;
+    padding: 16px 20px 20px;
+    background-color: transparent;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nuwa-footer-legal {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 16px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nuwa-footer-watermark,
   .nuwa-footer-card {
     opacity: 1;
     transform: none;
     filter: none;
     transition: none;
-  }
-
-  .nuwa-footer-watermark {
-    transform: translateX(-50%);
   }
 
   .nuwa-footer-underline-path {

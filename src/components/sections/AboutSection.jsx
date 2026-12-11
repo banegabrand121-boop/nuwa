@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Stethoscope, Building2 } from 'lucide-react';
+import doctorPhoto from '../../assets/doc1.png';
+import clinicPhoto from '../../assets/hospitalaboutr.png';
 import './AboutSection.css';
 
 const ABOUT_PILLARS = [
@@ -97,7 +99,7 @@ const AboutSection = () => {
         <div ref={mediaRef} className="nuwa-about-media" style={{ '--about-fan': 1 }}>
           <div className="nuwa-about-photo nuwa-about-photo--left">
             <img
-              src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=640&q=85"
+              src={doctorPhoto}
               alt="Nuwa Clinic dermatologist specialist"
               loading="lazy"
             />
@@ -106,8 +108,8 @@ const AboutSection = () => {
           <div className="nuwa-about-photo-right-wrap">
             <div className="nuwa-about-photo nuwa-about-photo--right">
               <img
-                src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=760&q=85"
-                alt="Patient-centered consultation at Nuwa Clinic"
+                src={clinicPhoto}
+                alt="Nuwa Clinic"
                 loading="lazy"
               />
             </div>

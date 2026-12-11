@@ -502,11 +502,17 @@
 
 .nuwa-drawer-body {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
+  scrollbar-width: none;
   padding: 18px 20px 24px;
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+.nuwa-drawer-body::-webkit-scrollbar {
+  display: none;
 }
 
 .nuwa-drawer-link {
@@ -648,6 +654,19 @@
 
 @media (max-width: 1024px) {
   .nuwa-topbar-outer {
+    padding: 0 12px;
+  }
+
+  .nuwa-topbar {
+    padding: 6px 0;
+    gap: 12px;
+    font-size: 0.72rem;
+  }
+
+  .nuwa-topbar-divider,
+  .nuwa-topbar-item[href^='mailto:'],
+  .nuwa-topbar-cities,
+  .nuwa-topbar-link:not(.nuwa-topbar-link--accent) {
     display: none;
   }
 
@@ -659,14 +678,21 @@
     display: inline-flex;
   }
 
-  .nuwa-header-root {
-    top: 14px;
-    padding: 0 16px;
+  .nuwa-header-root,
+  .nuwa-header-root.is-pinned,
+  .nuwa-header-root.is-scrolled {
+    position: sticky;
+    top: 0;
+    padding: 0;
   }
 
+  .nuwa-navbar,
   .nuwa-header-root.is-scrolled .nuwa-navbar {
-    max-width: 100%;
+    max-width: none;
+    margin: 0;
     padding: 8px 12px;
+    border-radius: 0;
+    gap: 0;
   }
 }
 

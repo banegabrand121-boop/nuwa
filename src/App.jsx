@@ -4,6 +4,7 @@ import AboutSection from './components/sections/AboutSection';
 import DoctorsSection from './components/sections/DoctorsSection';
 import WhyChooseSection from './components/sections/WhyChooseSection';
 import ClinicStatsSection from './components/sections/ClinicStatsSection';
+import TestimonialsSection from './components/sections/TestimonialsSection';
 import ProblemsSection from './components/sections/ProblemsSection';
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
         <DoctorsSection />
         <WhyChooseSection />
         <ClinicStatsSection />
+        <TestimonialsSection />
         <ProblemsSection />
       </main>
       <Footer />

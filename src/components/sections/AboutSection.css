@@ -488,9 +488,28 @@
   }
 
   .nuwa-about-media {
+    grid-template-columns: minmax(0, 1fr);
     max-width: 560px;
     width: 100%;
     margin: 0 auto;
+  }
+
+  .nuwa-about-photo--left,
+  .nuwa-exp-badge {
+    display: none;
+  }
+
+  .nuwa-about-photo-right-wrap {
+    transform: none;
+  }
+
+  .nuwa-about-photo--right {
+    height: auto;
+    border-radius: 18px;
+  }
+
+  .nuwa-about-photo--right img {
+    height: auto;
   }
 
   .nuwa-about-content {
@@ -507,41 +526,6 @@
 
   .nuwa-about-pillars {
     grid-template-columns: 1fr;
-  }
-
-  .nuwa-about-media {
-    gap: 12px;
-  }
-
-  .nuwa-about-photo--left {
-    height: 210px;
-    transform: none;
-  }
-
-  .nuwa-about-photo-right-wrap {
-    transform: none;
-  }
-
-  .nuwa-about-photo--right {
-    height: 270px;
-  }
-
-  .nuwa-exp-badge {
-    width: 98px;
-    height: 98px;
-    border-radius: 49px 0 0 0;
-    padding: 8px 0 0 8px;
-  }
-
-  .nuwa-exp-ring {
-    top: 8px;
-    left: 8px;
-    width: calc(100% - 10px);
-    height: calc(100% - 10px);
-  }
-
-  .nuwa-exp-number {
-    font-size: 1.25rem;
   }
 }
 

@@ -372,6 +372,10 @@
     padding: 64px 16px 72px;
   }
 
+  .nuwa-stats-parallax-bg {
+    background-image: url('../../assets/homeparalleximgesmobile.jpeg');
+  }
+
   .nuwa-stats-header {
     margin-bottom: 36px;
   }

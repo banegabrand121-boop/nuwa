@@ -47,6 +47,8 @@ const TREATMENT_LINKS = [
   { label: 'Aesthetic Fillers', href: '/treatments/lip-fillers' },
 ];
 
+const FOOTER_WORDMARK = 'NUWA CLINIC';
+
 const Footer = () => {
   const footerRef = useRef(null);
   const [isFooterInView, setIsFooterInView] = useState(false);
@@ -77,7 +79,17 @@ const Footer = () => {
     >
       {/* Giant Translucent Watermark Wordmark */}
       <div className="nuwa-footer-watermark" aria-hidden="true">
-        NUWA CLINIC
+        {Array.from(FOOTER_WORDMARK, (letter, index) => (
+          letter === ' ' ? ' ' : (
+            <span
+              key={index}
+              className="nuwa-footer-watermark-letter"
+              style={{ '--letter-index': index }}
+            >
+              {letter}
+            </span>
+          )
+        ))}
       </div>
 
       {/* Main Floating Pure White Card */}
@@ -112,7 +124,7 @@ const Footer = () => {
           </div>
 
           <div className="nuwa-footer-links-cell">
-            <div className="nuwa-footer-col nuwa-footer-col--bordered">
+            <div className="nuwa-footer-col nuwa-footer-col--bordered nuwa-footer-col--hide-mobile">
               <h3 className="nuwa-footer-col-title">
                 <span className="nuwa-footer-col-title-text">
                   Quick links
@@ -131,7 +143,7 @@ const Footer = () => {
               </ul>
             </div>
 
-            <div className="nuwa-footer-col nuwa-footer-col--bordered">
+            <div className="nuwa-footer-col nuwa-footer-col--bordered nuwa-footer-col--hide-mobile">
               <h3 className="nuwa-footer-col-title">
                 <span className="nuwa-footer-col-title-text">
                   Treatments

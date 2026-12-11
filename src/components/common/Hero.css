@@ -642,7 +642,7 @@
   }
 
   .nuwa-hero-card {
-    padding: 96px 24px 32px;
+    padding: 38px 24px 32px;
     border-radius: 0;
     min-height: auto;
     overflow: hidden;
@@ -674,17 +674,17 @@
   .nuwa-hero-center {
     position: relative;
     left: auto;
-    bottom: auto;
+    bottom: -33px;
     transform: none;
     width: 100%;
     max-width: 480px;
-    margin: 24px auto 0;
+    margin: 0 auto;
   }
 
   .nuwa-hero-right {
     max-width: 100%;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
   }
 
@@ -694,7 +694,10 @@
   }
 
   .nuwa-stat-card {
-    padding: 14px 14px;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 8px;
+    text-align: center;
   }
 
   .nuwa-stat-value {
@@ -704,7 +707,12 @@
 
 @media (max-width: 580px) {
   .nuwa-hero-card {
-    padding: 96px 16px 28px;
+    padding: 36px 16px 28px;
+    background-image: url('../../assets/hero_mobile.jpeg');
+  }
+
+  .nuwa-hero-btn-ghost {
+    display: none;
   }
 
   .nuwa-hero-word {
@@ -712,7 +720,26 @@
   }
 
   .nuwa-hero-right {
-    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .nuwa-stat-card {
+    padding: 10px 4px;
+  }
+
+  .nuwa-stat-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+
+  .nuwa-stat-value {
+    font-size: clamp(1.2rem, 4.4vw, 1.55rem);
+  }
+
+  .nuwa-stat-label {
+    font-size: 0.7rem;
+    overflow-wrap: anywhere;
   }
 }
 
