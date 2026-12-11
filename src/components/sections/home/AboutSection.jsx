@@ -1,8 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Stethoscope, Building2 } from 'lucide-react';
-import doctorPhoto from '../../assets/doc1.png';
-import clinicPhoto from '../../assets/hospitalaboutr.png';
-import './AboutSection.css';
+import doctorPhoto from '../../../assets/doc1.png';
+import clinicPhoto from '../../../assets/hospitalaboutr.png';
 
 const ABOUT_PILLARS = [
   {

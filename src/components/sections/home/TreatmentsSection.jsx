@@ -1,8 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import useCardFan from './useCardFan';
-import './DoctorsSection.css';
-import './TreatmentsSection.css';
 
 const TREATMENT_GROUPS = [
   {

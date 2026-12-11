@@ -10,8 +10,8 @@ import {
   Award,
   Stethoscope,
 } from 'lucide-react';
-import hospitalImg from '../../assets/hospital.png';
-import './Hero.css';
+import hospitalImg from '../../../assets/hospital.png';
+import { ConsultationTrigger } from '../../common/ConsultationModal';
 
 const MARQUEE_ITEMS = [
   { label: 'Hair Transplant', href: '/treatments/hair-transplant', Icon: ShieldCheck },
@@ -194,12 +194,12 @@ const Hero = () => {
               </p>
 
               <div className="nuwa-hero-btn-group">
-                <a href="/contact" className="nuwa-hero-cta-group">
+                <ConsultationTrigger className="nuwa-hero-cta-group">
                   <span className="nuwa-hero-cta-main">Book Appointment</span>
                   <span className="nuwa-hero-cta-arrow" aria-hidden="true">
                     <ArrowUpRight size={19} />
                   </span>
-                </a>
+                </ConsultationTrigger>
                 <a href="/contact" className="nuwa-hero-btn-ghost">
                   Get a callback
                 </a>

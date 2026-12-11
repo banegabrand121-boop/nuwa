@@ -1,8 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import firstDoctorPhoto from '../../assets/doc1.png';
-import secondDoctorPhoto from '../../assets/doc2.png';
-import './DoctorsSection.css';
+import firstDoctorPhoto from '../../../assets/doc1.png';
+import secondDoctorPhoto from '../../../assets/doc2.png';
 
 const DOCTORS = [
   {

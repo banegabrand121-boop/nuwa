@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, ChevronDown, Phone, Mail, MapPin, ArrowUpRight } from 'lucide-react';
 import nuwaLogo from '../../assets/nuwaclinicLogo.png';
-import './Header.css';
+import { ConsultationTrigger } from './ConsultationModal';
 
 const TREATMENT_LINKS = [
   { label: 'Hair Transplant', href: '/treatments/hair-transplant' },
@@ -19,13 +19,14 @@ const NAV_LINKS = [
   { label: 'Contact Us', href: '/contact', compactVisible: true },
 ];
 
-const Header = () => {
+const Header = ({ activePath = '/' }) => {
   const [isPastTopbar, setIsPastTopbar] = useState(false);
   const [isScrolledPastHero, setIsScrolledPastHero] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [desktopDropdownOpen, setDesktopDropdownOpen] = useState(false);
   const [mobileTreatmentsOpen, setMobileTreatmentsOpen] = useState(true);
   const dropdownRef = useRef(null);
+  const burgerRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -105,9 +106,9 @@ const Header = () => {
               Get a callback
             </a>
             <span className="nuwa-topbar-divider" aria-hidden="true" />
-            <a href="/contact" className="nuwa-topbar-link nuwa-topbar-link--accent">
+            <ConsultationTrigger className="nuwa-topbar-link nuwa-topbar-link--accent">
               Book Appointment
-            </a>
+            </ConsultationTrigger>
           </div>
         </div>
       </div>
@@ -170,7 +171,8 @@ const Header = () => {
                 >
                   <a
                     href={item.href}
-                    className={`nuwa-nav-link ${item.href === '/' ? 'is-active' : ''}`}
+                    className={`nuwa-nav-link ${item.href === activePath ? 'is-active' : ''}`}
+                    aria-current={item.href === activePath ? 'page' : undefined}
                   >
                     {item.label}
                   </a>
@@ -180,15 +182,16 @@ const Header = () => {
           </ul>
 
           <div className="nuwa-header-actions">
-            <a href="/contact" className="nuwa-cta-group">
+            <ConsultationTrigger className="nuwa-cta-group">
               <span className="nuwa-cta-main">Book Consultation</span>
               <span className="nuwa-cta-arrow" aria-hidden="true">
                 <ArrowUpRight size={17} />
               </span>
-            </a>
+            </ConsultationTrigger>
 
             <button
               type="button"
+              ref={burgerRef}
               className="nuwa-burger-btn"
               aria-label="Open navigation menu"
               aria-expanded={mobileMenuOpen}
@@ -213,6 +216,7 @@ const Header = () => {
         className={`nuwa-mobile-drawer ${mobileMenuOpen ? 'is-open' : ''}`}
         aria-label="Mobile navigation menu"
         aria-hidden={!mobileMenuOpen}
+        inert={!mobileMenuOpen}
       >
         <div className="nuwa-drawer-head">
           <a href="/" onClick={() => setMobileMenuOpen(false)} aria-label="Nuwa Clinic Home">
@@ -229,7 +233,7 @@ const Header = () => {
         </div>
 
         <nav className="nuwa-drawer-body">
-          <a href="/" className="nuwa-drawer-link" onClick={() => setMobileMenuOpen(false)}>
+          <a href="/" className="nuwa-drawer-link" aria-current={activePath === '/' ? 'page' : undefined} onClick={() => setMobileMenuOpen(false)}>
             Home
           </a>
           <a href="/about" className="nuwa-drawer-link" onClick={() => setMobileMenuOpen(false)}>
@@ -271,7 +275,7 @@ const Header = () => {
           <a href="/blogs" className="nuwa-drawer-link" onClick={() => setMobileMenuOpen(false)}>
             Blogs
           </a>
-          <a href="/contact" className="nuwa-drawer-link" onClick={() => setMobileMenuOpen(false)}>
+          <a href="/contact" className="nuwa-drawer-link" aria-current={activePath === '/contact' ? 'page' : undefined} onClick={() => setMobileMenuOpen(false)}>
             Contact Us
           </a>
         </nav>
@@ -289,13 +293,13 @@ const Header = () => {
             <span className="nuwa-drawer-cities">New Delhi • Hyderabad • Noida</span>
           </div>
 
-          <a
-            href="/contact"
+          <ConsultationTrigger
             className="nuwa-drawer-btn-primary"
             onClick={() => setMobileMenuOpen(false)}
+            returnFocusRef={burgerRef}
           >
             Book Consultation
-          </a>
+          </ConsultationTrigger>
         </div>
       </aside>
     </>

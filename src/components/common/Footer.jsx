@@ -9,8 +9,8 @@ import {
   MapPin,
   ChevronRight,
 } from 'lucide-react';
-import nuwaLogo from '../../assets/nuwaclinicLogo.png';
-import './Footer.css';
+import footerLogo from '../../assets/footerlogo.png';
+import footerWatermark from '../../assets/Nuwafooerwatermark.png';
 
 const FooterHeadingUnderline = () => (
   <svg
@@ -33,9 +33,7 @@ const FooterHeadingUnderline = () => (
 
 const QUICK_LINKS = [
   { label: 'About', href: '/about' },
-  { label: 'Results', href: '/results' },
   { label: 'Blogs', href: '/blogs' },
-  { label: 'Media', href: '/media' },
   { label: 'Contact', href: '/contact' },
 ];
 
@@ -46,8 +44,6 @@ const TREATMENT_LINKS = [
   { label: 'Pigmentation', href: '/treatments/pigmentation-treatment' },
   { label: 'Aesthetic Fillers', href: '/treatments/lip-fillers' },
 ];
-
-const FOOTER_WORDMARK = 'NUWA CLINIC';
 
 const Footer = () => {
   const footerRef = useRef(null);
@@ -79,17 +75,12 @@ const Footer = () => {
     >
       {/* Giant Translucent Watermark Wordmark */}
       <div className="nuwa-footer-watermark" aria-hidden="true">
-        {Array.from(FOOTER_WORDMARK, (letter, index) => (
-          letter === ' ' ? ' ' : (
-            <span
-              key={index}
-              className="nuwa-footer-watermark-letter"
-              style={{ '--letter-index': index }}
-            >
-              {letter}
-            </span>
-          )
-        ))}
+        <img
+          src={footerWatermark}
+          alt=""
+          className="nuwa-footer-watermark-img"
+          draggable="false"
+        />
       </div>
 
       {/* Main Floating Pure White Card */}
@@ -99,7 +90,7 @@ const Footer = () => {
           <div className="nuwa-footer-brand-cell">
             <div>
               <a href="/" className="nuwa-footer-logo-wrap" aria-label="NUWA Clinic Home">
-                <img src={nuwaLogo} alt="Nuwa Clinic" className="nuwa-footer-logo-img" />
+                <img src={footerLogo} alt="Nuwa Clinic" className="nuwa-footer-logo-img" />
               </a>
               <p className="nuwa-footer-desc" style={{ marginTop: '16px' }}>
                 Premium dermatology and hair transplant care designed around patient trust, modern

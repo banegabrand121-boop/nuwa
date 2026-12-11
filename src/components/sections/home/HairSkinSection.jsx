@@ -1,8 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Droplets, ScanFace, Scissors, Sparkles } from 'lucide-react';
-import clinicalTeam from '../../assets/nuwa-clinical-team.jpg';
-import './DoctorsSection.css';
-import './HairSkinSection.css';
+import clinicalTeam from '../../../assets/nuwa-clinical-team.jpg';
 
 const TREATMENTS = [
   {

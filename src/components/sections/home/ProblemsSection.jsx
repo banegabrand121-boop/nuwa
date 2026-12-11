@@ -19,7 +19,6 @@ import {
   Flame,
   Gem,
 } from 'lucide-react';
-import './ProblemsSection.css';
 
 const ROW_ONE_PROBLEMS = [
   { label: 'Acne & Breakouts', tag: 'Skin Care', href: '/treatments/acne-treatment', Icon: Sparkles },

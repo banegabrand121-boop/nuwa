@@ -1,30 +1,25 @@
 import React from 'react';
-import { Header, Hero, Footer } from './components/common';
-import AboutSection from './components/sections/AboutSection';
-import DoctorsSection from './components/sections/DoctorsSection';
-import WhyChooseSection from './components/sections/WhyChooseSection';
-import ClinicStatsSection from './components/sections/ClinicStatsSection';
-import HairSkinSection from './components/sections/HairSkinSection';
-import TestimonialsSection from './components/sections/TestimonialsSection';
-import ConsultationSection from './components/sections/ConsultationSection';
-import ProblemsSection from './components/sections/ProblemsSection';
+import { Header, Footer } from './components/common';
+import { ConsultationModalProvider } from './components/common/ConsultationModal';
+import HomePage from './components/sections/home/HomePage';
+import ContactPage from './components/sections/contact/ContactPage';
+import BlogPage from './components/sections/blog/BlogPage';
 
 function App() {
+  const pathname = globalThis.location?.pathname ?? '/';
+  const isContactPage = /^\/contact\/?$/.test(pathname);
+  const isBlogPage = /^\/blogs?\/?$/.test(pathname);
+  const activePath = isContactPage ? '/contact' : isBlogPage ? '/blogs' : '/';
+
   return (
     <div className="app-shell">
-      <Header />
-      <main className="app-main">
-        <Hero />
-        <AboutSection />
-        <DoctorsSection />
-        <WhyChooseSection />
-        <ClinicStatsSection />
-        <HairSkinSection />
-        <TestimonialsSection />
-        <ConsultationSection />
-        <ProblemsSection />
-      </main>
-      <Footer />
+      <ConsultationModalProvider>
+        <Header activePath={activePath} />
+        <main className="app-main">
+          {isContactPage ? <ContactPage /> : isBlogPage ? <BlogPage /> : <HomePage />}
+        </main>
+        <Footer />
+      </ConsultationModalProvider>
     </div>
   );
 }

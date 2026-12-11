@@ -7,7 +7,7 @@ import {
   Headphones,
   Sparkles,
 } from 'lucide-react';
-import './WhyChooseSection.css';
+import { ConsultationTrigger } from '../../common/ConsultationModal';
 
 const WHY_FEATURES = [
   {
@@ -105,12 +105,12 @@ const WhyChooseSection = () => {
             </span>
           </h2>
 
-          <a href="/contact" className="nuwa-why-cta-group">
+          <ConsultationTrigger className="nuwa-why-cta-group">
             <span className="nuwa-why-cta-main">Book Appointment</span>
             <span className="nuwa-why-cta-arrow" aria-hidden="true">
               <ArrowUpRight size={19} />
             </span>
-          </a>
+          </ConsultationTrigger>
         </div>
 
         {/* Center Floating Pure White Card with Protruding Oval Portrait */}
