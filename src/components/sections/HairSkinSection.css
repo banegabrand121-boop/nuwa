@@ -269,6 +269,10 @@
   .nuwa-hair-skin-card-copy {
     font-size: 0.82rem;
   }
+
+  .nuwa-hair-skin-topics > li + li {
+    display: none;
+  }
 }
 
 @media (max-width: 640px) and (min-height: 480px) and (prefers-reduced-motion: no-preference) {

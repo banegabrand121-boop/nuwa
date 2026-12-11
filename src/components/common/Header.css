@@ -613,12 +613,6 @@
   letter-spacing: 0.03em;
 }
 
-.nuwa-drawer-ctas {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
 .nuwa-drawer-btn-primary {
   display: inline-flex;
   align-items: center;
@@ -627,19 +621,6 @@
   border-radius: 10px;
   background-color: var(--color-burgundy);
   color: var(--color-gold);
-  font-size: 0.82rem;
-  font-weight: 600;
-  text-align: center;
-}
-
-.nuwa-drawer-btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 11px 12px;
-  border-radius: 10px;
-  background-color: var(--color-gold);
-  color: var(--color-burgundy);
   font-size: 0.82rem;
   font-weight: 600;
   text-align: center;

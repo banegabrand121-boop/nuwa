@@ -289,22 +289,13 @@ const Header = () => {
             <span className="nuwa-drawer-cities">New Delhi • Hyderabad • Noida</span>
           </div>
 
-          <div className="nuwa-drawer-ctas">
-            <a
-              href="/contact"
-              className="nuwa-drawer-btn-secondary"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Get a callback
-            </a>
-            <a
-              href="/contact"
-              className="nuwa-drawer-btn-primary"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Book Consultation
-            </a>
-          </div>
+          <a
+            href="/contact"
+            className="nuwa-drawer-btn-primary"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            Book Consultation
+          </a>
         </div>
       </aside>
     </>
