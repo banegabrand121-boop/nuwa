@@ -273,6 +273,10 @@
   .nuwa-hair-skin-topics > li + li {
     display: none;
   }
+
+  .nuwa-hair-skin-topics > li > span {
+    white-space: nowrap;
+  }
 }
 
 @media (max-width: 640px) and (min-height: 480px) and (prefers-reduced-motion: no-preference) {

@@ -121,7 +121,7 @@ export default function HairSkinSection() {
               </header>
               <p className="nuwa-hair-skin-card-copy">{description}</p>
               <ul className="nuwa-hair-skin-topics" aria-label={`${title} consultation topics`} role="list">
-                {topics.map((topic) => <li key={topic}>{topic}</li>)}
+                {topics.map((topic) => <li key={topic}><span>{topic}</span></li>)}
               </ul>
             </article>
           ))}

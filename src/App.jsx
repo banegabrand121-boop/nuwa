@@ -6,6 +6,7 @@ import WhyChooseSection from './components/sections/WhyChooseSection';
 import ClinicStatsSection from './components/sections/ClinicStatsSection';
 import HairSkinSection from './components/sections/HairSkinSection';
 import TestimonialsSection from './components/sections/TestimonialsSection';
+import ConsultationSection from './components/sections/ConsultationSection';
 import ProblemsSection from './components/sections/ProblemsSection';
 
 function App() {
@@ -20,6 +21,7 @@ function App() {
         <ClinicStatsSection />
         <HairSkinSection />
         <TestimonialsSection />
+        <ConsultationSection />
         <ProblemsSection />
       </main>
       <Footer />

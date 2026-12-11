@@ -40,10 +40,11 @@ function scrollTestimonials(track, direction, reducedMotion) {
   const current = Math.round(track.scrollLeft / step);
   const last = Math.round(maxScroll / step);
   const next = (current + direction + last + 1) % (last + 1);
+  const singleCardView = getComputedStyle(track).getPropertyValue('--cards-per-view').trim() === '1';
 
   track.scrollTo({
     left: Math.min(next * step, maxScroll),
-    behavior: reducedMotion ? 'instant' : 'smooth',
+    behavior: reducedMotion || singleCardView ? 'instant' : 'smooth',
   });
 }
 
