@@ -513,23 +513,41 @@
   }
 }
 
-@media (max-width: 580px) {
+@media (max-width: 640px) {
   .nuwa-doctors-section {
-    padding: 56px 16px 68px;
+    padding: 40px 16px;
   }
 
+  .nuwa-doctors-header {
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .nuwa-doctors-header-left,
+  .nuwa-doctors-header-right {
+    gap: 12px;
+  }
+
+  #nuwa-doctors .nuwa-doctors-grid {
+    gap: 14px;
+    padding-top: 0;
+  }
+
+  #nuwa-doctors .nuwa-doctor-name {
+    font-size: 1.03rem;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 580px) {
   .nuwa-doctor-photo-wrap {
     border-radius: 16px 68px 16px 16px;
   }
 
-  #nuwa-doctors .nuwa-doctors-grid {
-    gap: 18px;
-  }
-
   #nuwa-doctors .nuwa-doctor-card {
     grid-template-columns: clamp(80px, 26vw, 112px) minmax(0, 1fr);
-    gap: 12px;
-    padding: 13px;
+    gap: 10px;
+    padding: 12px;
   }
 
   #nuwa-doctors .nuwa-doctor-photo-wrap {
@@ -560,7 +578,7 @@
   }
 
   #nuwa-doctors .nuwa-doctor-bio {
-    font-size: 0.85rem;
+    font-size: 0.82rem;
   }
 
   #nuwa-doctors .nuwa-doctor-card-footer {

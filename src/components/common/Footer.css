@@ -503,7 +503,7 @@
 @media (max-width: 640px) {
   .nuwa-footer-section {
     padding: 0;
-    background: none;
+    background: var(--color-ivory);
     border-top: 1px solid var(--color-nude);
     text-align: center;
   }
@@ -521,12 +521,14 @@
 
   .nuwa-footer-brand-cell {
     align-items: center;
-    gap: 16px;
-    padding: 24px 20px 20px;
+    gap: 12px;
+    padding: 20px 16px 16px;
   }
 
   .nuwa-footer-desc {
     max-width: 40ch;
+    font-size: 0.8rem;
+    line-height: 1.55;
   }
 
   .nuwa-footer-socials {
@@ -542,7 +544,7 @@
 
   .nuwa-footer-links-cell {
     grid-template-columns: minmax(0, 1fr);
-    padding: 22px 20px;
+    padding: 16px;
   }
 
   .nuwa-footer-col {
@@ -555,13 +557,16 @@
   }
 
   .nuwa-footer-col-title {
-    margin-bottom: 12px;
+    margin-bottom: 8px;
+    font-size: 1rem;
+    font-weight: 600;
   }
 
   .nuwa-footer-link {
     min-height: 44px;
     justify-content: center;
     gap: 6px;
+    font-size: 0.81rem;
     overflow-wrap: anywhere;
   }
 
@@ -573,12 +578,18 @@
     flex-shrink: 0;
   }
 
+  .nuwa-footer-contact-text {
+    padding-block: 5px;
+    font-size: 0.8rem;
+  }
+
   .nuwa-footer-bottom {
-    padding: 16px 20px 20px;
+    padding: 12px 16px 16px;
     background-color: transparent;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    font-size: 0.76rem;
   }
 
   .nuwa-footer-legal {

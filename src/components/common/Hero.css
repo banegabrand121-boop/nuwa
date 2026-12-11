@@ -705,18 +705,49 @@
   }
 }
 
+@media (max-width: 640px) {
+  .nuwa-hero-card {
+    padding: 26px 16px 28px;
+  }
+
+  .nuwa-hero-headline-wrap {
+    margin-top: 8px;
+  }
+
+  .nuwa-hero-word {
+    font-size: clamp(1.45rem, 5.8vw, 2.1rem);
+    font-weight: 600;
+  }
+
+  .nuwa-hero-grid {
+    margin-top: 18px;
+    gap: 18px;
+  }
+
+  .nuwa-hero-left {
+    gap: 16px;
+  }
+
+  .nuwa-hero-copy-block {
+    gap: 12px;
+  }
+
+  .nuwa-hero-cta-main {
+    font-size: 0.84rem;
+  }
+
+  .nuwa-stat-value {
+    font-weight: 600;
+  }
+}
+
 @media (max-width: 580px) {
   .nuwa-hero-card {
-    padding: 36px 16px 28px;
     background-image: url('../../assets/hero_mobile.jpeg');
   }
 
   .nuwa-hero-btn-ghost {
     display: none;
-  }
-
-  .nuwa-hero-word {
-    font-size: clamp(1.55rem, 6.4vw, 2.2rem);
   }
 
   .nuwa-hero-right {
@@ -863,6 +894,17 @@
 @media (max-width: 1024px) {
   .nuwa-marquee-strip {
     padding: 20px 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .nuwa-marquee-strip {
+    padding: 10px 0;
+  }
+
+  .nuwa-marquee-text {
+    font-size: 0.98rem;
+    font-weight: 500;
   }
 }
 

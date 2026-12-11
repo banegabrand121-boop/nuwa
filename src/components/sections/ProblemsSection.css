@@ -395,18 +395,19 @@
   }
 }
 
-@media (max-width: 580px) {
+@media (max-width: 640px) {
   .nuwa-problems-section {
-    padding: 56px 0 64px;
+    padding: 40px 0 42px;
   }
 
   .nuwa-problems-header {
-    margin-bottom: 30px;
-    padding: 0 18px;
+    margin-bottom: 20px;
+    padding: 0 16px;
+    gap: 12px;
   }
 
   .nuwa-problems-marquee-shell {
-    gap: 8px;
+    gap: 4px;
     -webkit-mask-image: linear-gradient(
       90deg,
       transparent 0%,
@@ -423,12 +424,16 @@
     );
   }
 
+  .nuwa-problems-row {
+    padding: 6px 0;
+  }
+
   .nuwa-problem-pill {
-    min-width: 212px;
-    min-height: 62px;
-    padding: 10px 20px 10px 13px;
-    margin-right: 12px;
-    gap: 10px;
+    min-width: 184px;
+    min-height: 54px;
+    padding: 8px 14px 8px 10px;
+    margin-right: 9px;
+    gap: 8px;
   }
 
   .nuwa-problem-pill-icon {
@@ -437,7 +442,8 @@
   }
 
   .nuwa-problem-pill-title {
-    font-size: 0.9rem;
+    font-size: 0.86rem;
+    font-weight: 600;
   }
 
   .nuwa-problem-pill-tag {

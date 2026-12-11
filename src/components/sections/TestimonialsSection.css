@@ -197,14 +197,53 @@
   }
 }
 
-@media (max-width: 620px) {
-  .nuwa-testimonials-track {
-    --cards-per-view: 1;
-    --card-gap: 12px;
+@media (max-width: 640px) {
+  .nuwa-testimonials-section {
+    padding: 40px 16px;
+  }
+
+  .nuwa-testimonials-header {
+    margin-bottom: 22px;
   }
 
   .nuwa-testimonial-card {
-    min-height: 260px;
+    min-height: 224px;
+  }
+
+  .nuwa-testimonial-card figure {
+    padding: 16px;
+  }
+
+  .nuwa-testimonial-card blockquote {
+    margin: 10px 0 18px;
+    font-size: 0.93rem;
+    line-height: 1.5;
+  }
+
+  .nuwa-testimonial-patient {
+    gap: 9px;
+  }
+
+  .nuwa-testimonial-patient strong {
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .nuwa-testimonials-controls {
+    gap: 8px 16px;
+    margin-top: 16px;
+    padding: 10px 14px;
+  }
+
+  .nuwa-testimonials-controls p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 620px) {
+  .nuwa-testimonials-track {
+    --cards-per-view: 1;
+    --card-gap: 10px;
   }
 }
 

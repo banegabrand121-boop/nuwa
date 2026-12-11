@@ -567,13 +567,44 @@
   }
 }
 
-@media (max-width: 540px) {
-  .nuwa-why-outer {
-    padding: 0;
+@media (max-width: 640px) {
+  .nuwa-why-banner {
+    padding-block: 34px 38px;
   }
 
+  .nuwa-why-header {
+    gap: 12px;
+  }
+
+  .nuwa-why-card {
+    margin-top: 24px;
+    padding-block: 16px;
+    gap: 18px;
+  }
+
+  .nuwa-why-card-left {
+    gap: 10px;
+  }
+
+  .nuwa-why-card-title {
+    font-size: 1.24rem;
+    font-weight: 600;
+  }
+
+  .nuwa-why-oval-frame {
+    width: 192px;
+    height: 250px;
+  }
+
+  .nuwa-why-acc-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 540px) {
   .nuwa-why-banner {
-    padding: 44px 0 48px;
+    padding-inline: 0;
   }
 
   .nuwa-why-header {
@@ -582,7 +613,7 @@
 
   .nuwa-why-card {
     margin-inline: 0;
-    padding: 22px 16px;
+    padding-inline: 16px;
     border: 0;
     border-radius: 0;
     background-color: transparent;

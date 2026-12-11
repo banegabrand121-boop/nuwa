@@ -367,22 +367,48 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .nuwa-stats-section {
-    padding: 64px 16px 72px;
+    padding: 42px 16px;
   }
 
+  .nuwa-stats-header {
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .nuwa-stats-staircase {
+    gap: 18px;
+  }
+
+  .nuwa-stat-step-meta {
+    margin-bottom: 8px;
+  }
+
+  .nuwa-stat-step-value {
+    font-size: clamp(2rem, 7vw, 2.45rem);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .nuwa-stat-step-label {
+    font-size: 1rem;
+    margin-bottom: 5px;
+  }
+
+  .nuwa-stat-step-desc {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 600px) {
   .nuwa-stats-parallax-bg {
     background-image: url('../../assets/homeparalleximgesmobile.jpeg');
   }
 
-  .nuwa-stats-header {
-    margin-bottom: 36px;
-  }
-
   .nuwa-stats-staircase {
     grid-template-columns: 1fr;
-    gap: 28px;
   }
 
   .nuwa-stat-step--1,
@@ -393,7 +419,7 @@
   }
 
   .nuwa-stat-step {
-    padding: 2px 12px 14px 20px;
+    padding: 2px 10px 10px 16px;
   }
 
   .nuwa-stat-step-desc {
