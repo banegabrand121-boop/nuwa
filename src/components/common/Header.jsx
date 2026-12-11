@@ -15,8 +15,6 @@ const NAV_LINKS = [
   { label: 'Home', href: '/', compactVisible: true },
   { label: 'About Us', href: '/about', compactVisible: true },
   { label: 'Treatments', href: '/treatments', hasDropdown: true, compactVisible: true },
-  { label: 'Results', href: '/results', compactVisible: true },
-  { label: 'Media', href: '/media', compactVisible: false },
   { label: 'Blogs', href: '/blogs', compactVisible: false },
   { label: 'Contact Us', href: '/contact', compactVisible: true },
 ];
@@ -270,12 +268,6 @@ const Header = () => {
             </div>
           </div>
 
-          <a href="/results" className="nuwa-drawer-link" onClick={() => setMobileMenuOpen(false)}>
-            Results
-          </a>
-          <a href="/media" className="nuwa-drawer-link" onClick={() => setMobileMenuOpen(false)}>
-            Media
-          </a>
           <a href="/blogs" className="nuwa-drawer-link" onClick={() => setMobileMenuOpen(false)}>
             Blogs
           </a>
