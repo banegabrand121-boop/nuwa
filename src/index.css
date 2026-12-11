@@ -6070,6 +6070,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img {
@@ -7302,7 +7303,7 @@ html:has(.nuwa-consultation-dialog[open]) {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 22%;
+  object-position: 42% top;
   display: block;
   transition: transform 1.2s var(--ease-luxury);
 }
@@ -7782,6 +7783,10 @@ html:has(.nuwa-blog-dialog[open]) {
     border-radius: 4px;
   }
 
+  .nuwa-blog-banner-bg {
+    object-position: 36% top;
+  }
+
   .nuwa-blog-dialog {
     width: calc(100% - 24px);
     border-radius: 16px;
@@ -7820,5 +7825,9 @@ html:has(.nuwa-blog-dialog[open]) {
 
   .nuwa-blog-card:focus-within {
     z-index: 5;
+  }
+
+  .nuwa-blog-list-section.is-inview .nuwa-blog-card:hover {
+    transform: translateY(0);
   }
 }

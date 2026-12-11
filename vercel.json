@@ -3,5 +3,9 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/contact", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/contact", "destination": "/index.html" },
+    { "source": "/blogs", "destination": "/index.html" },
+    { "source": "/blog", "destination": "/index.html" }
+  ]
 }
