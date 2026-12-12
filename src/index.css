@@ -7910,7 +7910,12 @@ html:has(.nuwa-blog-dialog[open]) {
   flex-shrink: 0;
 }
 
-.nuwa-founder-badge strong {
+.nuwa-founder-badge-icon svg {
+  display: block;
+  color: var(--color-gold);
+}
+
+.nuwa-founder-badge > div > strong {
   display: block;
   color: var(--color-burgundy);
   font-family: var(--font-display);
@@ -7919,7 +7924,7 @@ html:has(.nuwa-blog-dialog[open]) {
   line-height: 1.1;
 }
 
-.nuwa-founder-badge span {
+.nuwa-founder-badge > div > span {
   display: block;
   margin-top: 2px;
   color: rgba(var(--rgb-charcoal), 0.76);
