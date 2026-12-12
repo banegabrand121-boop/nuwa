@@ -9030,3 +9030,818 @@ html:has(.nuwa-blog-dialog[open]) {
     aspect-ratio: 16 / 10;
   }
 }
+
+/* Treatments Page */
+.nuwa-tpage {
+  width: 100%;
+  background-color: var(--color-white);
+}
+
+.nuwa-tpage-container {
+  width: 100%;
+  max-width: 1276px;
+  margin: 0 auto;
+  padding-inline: 28px;
+}
+
+.nuwa-tpage-hero {
+  padding: 116px 0 clamp(36px, 4.5vw, 52px);
+  background:
+    radial-gradient(ellipse 68% 58% at 0% 0%, var(--color-ivory) 14%, transparent 72%),
+    var(--color-white);
+}
+
+.nuwa-tpage-header {
+  text-align: center;
+}
+
+.nuwa-tpage-header h1 {
+  margin-top: 14px;
+  color: var(--color-charcoal);
+  font: 700 clamp(2.1rem, 3.9vw, 3.4rem)/1.08 var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.nuwa-tpage-header p {
+  max-width: 60ch;
+  margin: 18px auto 0;
+  color: rgba(var(--rgb-charcoal), 0.78);
+  font: 400 0.94rem/1.66 var(--font-sans);
+}
+
+/* Deep-link Featured Treatment Spotlight */
+.nuwa-tpage-spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(22px, 3.4vw, 44px);
+  align-items: center;
+  margin-top: clamp(32px, 4vw, 46px);
+  padding: clamp(18px, 2.4vw, 28px);
+  border-radius: 26px;
+  border: 1px solid rgba(var(--rgb-gold), 0.65);
+  background: linear-gradient(125deg, var(--color-ivory) 0%, #fcf9f5 100%);
+  box-shadow: 0 22px 52px rgba(var(--rgb-burgundy), 0.1);
+}
+
+.nuwa-tpage-spotlight-media {
+  position: relative;
+  aspect-ratio: 4 / 3.1;
+  border-radius: 18px;
+  overflow: hidden;
+  background-color: var(--color-nude);
+}
+
+.nuwa-tpage-spotlight-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.nuwa-tpage-spotlight-cat {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background-color: rgba(var(--rgb-burgundy), 0.9);
+  border: 1px solid rgba(var(--rgb-gold), 0.55);
+  color: var(--color-gold);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.nuwa-tpage-spotlight-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  color: var(--color-burgundy);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.nuwa-tpage-spotlight-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nuwa-tpage-spotlight-body h2 {
+  margin-top: 10px;
+  color: var(--color-burgundy);
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.nuwa-tpage-spotlight-desc {
+  margin-top: 12px;
+  color: rgba(var(--rgb-charcoal), 0.82);
+  font-family: var(--font-sans);
+  font-size: 0.93rem;
+  line-height: 1.66;
+}
+
+.nuwa-tpage-spotlight-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+  list-style: none;
+}
+
+.nuwa-tpage-spotlight-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  font-size: 0.87rem;
+  line-height: 1.48;
+}
+
+.nuwa-tpage-spotlight-list svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--color-burgundy);
+}
+
+.nuwa-tpage-spotlight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin-top: 22px;
+}
+
+.nuwa-tpage-all-link {
+  color: var(--color-burgundy);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(var(--rgb-burgundy), 0.38);
+  transition: text-decoration-color 0.22s ease;
+}
+
+.nuwa-tpage-all-link:hover {
+  text-decoration-color: var(--color-burgundy);
+}
+
+/* Category Filter Tabs — 3 Tabs in One Row */
+.nuwa-tpage-tabs {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: clamp(28px, 3.6vw, 42px) auto 0;
+  padding: 6px;
+  border-radius: 999px;
+  background-color: var(--color-ivory);
+  border: 1px solid rgba(var(--rgb-nude), 0.95);
+  box-shadow: 0 8px 24px rgba(var(--rgb-burgundy), 0.06);
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 100%;
+}
+
+.nuwa-tpage-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 0.25s var(--ease-luxury),
+    border-color 0.25s var(--ease-luxury),
+    color 0.25s var(--ease-luxury),
+    box-shadow 0.25s var(--ease-luxury);
+}
+
+.nuwa-tpage-tab:hover {
+  color: var(--color-burgundy);
+  background-color: rgba(var(--rgb-white), 0.72);
+}
+
+.nuwa-tpage-tab.is-active {
+  background-color: var(--color-burgundy);
+  border-color: var(--color-burgundy);
+  color: var(--color-white);
+  box-shadow: 0 8px 20px rgba(var(--rgb-burgundy), 0.22);
+}
+
+.nuwa-tpage-tab-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding-inline: 6px;
+  border-radius: 999px;
+  background-color: var(--color-ivory);
+  color: var(--color-burgundy);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.nuwa-tpage-tab.is-active .nuwa-tpage-tab-count {
+  background-color: rgba(var(--rgb-gold), 0.22);
+  color: var(--color-gold);
+}
+
+.nuwa-tpage-tab:focus-visible,
+.nuwa-tpage-detail-btn:focus-visible,
+.nuwa-tpage-book-pill:focus-visible {
+  outline: 2px solid var(--color-burgundy);
+  outline-offset: 2px;
+}
+
+/* Treatments Catalog Grid */
+.nuwa-tpage-catalog {
+  padding: clamp(32px, 4vw, 48px) 0 clamp(68px, 7.5vw, 96px);
+  background-color: var(--color-white);
+  background-image: url('./assets/Exploretreatments.jpeg');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  border-top: 1px solid rgba(var(--rgb-nude), 0.55);
+}
+
+.nuwa-tpage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.2vw, 26px);
+}
+
+.nuwa-tpage-card {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border-radius: 24px;
+  border: 2px solid var(--color-gold);
+  background: var(--color-white);
+  box-shadow:
+    0 12px 30px rgba(var(--rgb-burgundy), 0.07),
+    0 0 14px rgba(var(--rgb-gold), 0.16);
+  transition:
+    transform 0.36s var(--ease-luxury),
+    box-shadow 0.36s var(--ease-luxury);
+}
+
+@supports (background: conic-gradient(red, blue)) {
+  .nuwa-tpage-card {
+    border-color: transparent;
+    background:
+      linear-gradient(180deg, var(--color-white) 0%, #fcf9f5 100%) padding-box,
+      conic-gradient(
+        from var(--nuwa-consultation-border-angle),
+        rgba(var(--rgb-nude), 0.72) 0deg 64deg,
+        var(--color-gold) 96deg,
+        var(--color-white) 108deg,
+        var(--color-gold) 118deg,
+        var(--color-burgundy) 138deg,
+        rgba(var(--rgb-nude), 0.72) 172deg 246deg,
+        var(--color-gold) 280deg,
+        var(--color-white) 292deg,
+        var(--color-gold) 302deg,
+        var(--color-burgundy) 322deg,
+        rgba(var(--rgb-nude), 0.72) 356deg
+      ) border-box;
+  }
+}
+
+.nuwa-tpage-card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 24px 48px rgba(var(--rgb-burgundy), 0.15),
+    0 0 24px rgba(var(--rgb-gold), 0.32);
+}
+
+.nuwa-tpage-card.is-highlighted {
+  box-shadow:
+    0 20px 44px rgba(var(--rgb-burgundy), 0.18),
+    0 0 0 2px rgba(var(--rgb-burgundy), 0.25);
+}
+
+.nuwa-tpage-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10.5;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: var(--color-ivory);
+}
+
+.nuwa-tpage-card-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(var(--rgb-charcoal), 0.08) 0%,
+    transparent 45%,
+    rgba(var(--rgb-charcoal), 0.34) 100%
+  );
+  pointer-events: none;
+}
+
+.nuwa-tpage-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s var(--ease-luxury);
+}
+
+.nuwa-tpage-card:hover .nuwa-tpage-card-img {
+  transform: scale(1.06);
+}
+
+.nuwa-tpage-card-cat {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background-color: rgba(var(--rgb-burgundy), 0.88);
+  border: 1px solid rgba(var(--rgb-gold), 0.5);
+  color: var(--color-gold);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+
+.nuwa-tpage-card-time {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background-color: rgba(var(--rgb-white), 0.9);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+}
+
+.nuwa-tpage-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 18px 10px 8px;
+}
+
+.nuwa-tpage-card-title {
+  color: var(--color-charcoal);
+  font-family: var(--font-display);
+  font-size: clamp(1.16rem, 1.5vw, 1.34rem);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  transition: color 0.24s ease;
+}
+
+.nuwa-tpage-card:hover .nuwa-tpage-card-title {
+  color: var(--color-burgundy);
+}
+
+.nuwa-tpage-card-desc {
+  margin-top: 8px;
+  color: rgba(var(--rgb-charcoal), 0.78);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.nuwa-tpage-card-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+  margin-bottom: 16px;
+  list-style: none;
+}
+
+.nuwa-tpage-card-chips li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: var(--color-ivory);
+  border: 1px solid rgba(var(--rgb-nude), 0.95);
+  color: rgba(var(--rgb-burgundy), 0.88);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.nuwa-tpage-card-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(var(--rgb-nude), 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.nuwa-tpage-detail-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-burgundy);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.nuwa-tpage-card:hover .nuwa-tpage-detail-btn .nuwa-blog-read-arrow,
+.nuwa-tpage-detail-btn:hover .nuwa-blog-read-arrow {
+  background-color: var(--color-burgundy);
+  border-color: var(--color-burgundy);
+  color: var(--color-gold);
+  transform: translate(2px, -2px);
+}
+
+.nuwa-tpage-book-pill {
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--color-burgundy);
+  background-color: var(--color-burgundy);
+  color: var(--color-gold);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition:
+    background-color 0.25s var(--ease-luxury),
+    color 0.25s var(--ease-luxury),
+    transform 0.25s var(--ease-luxury);
+}
+
+.nuwa-tpage-book-pill:hover {
+  background-color: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-burgundy);
+  transform: translateY(-1px);
+}
+
+/* 4-Step Clinical Journey Band (Why Choose Arc Canvas) */
+.nuwa-tpage-process {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(64px, 7vw, 92px) 0;
+  border-top: 1px solid rgba(var(--rgb-nude), 0.55);
+  background-color: var(--color-white);
+}
+
+.nuwa-tpage-arc--top {
+  top: -1160px;
+}
+
+.nuwa-tpage-arc--bottom {
+  bottom: -920px;
+}
+
+.nuwa-tpage-process-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.nuwa-tpage-process-header {
+  text-align: center;
+  margin-bottom: clamp(32px, 4.2vw, 48px);
+}
+
+.nuwa-tpage-process-heading {
+  margin-top: 16px;
+  color: var(--color-charcoal);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.nuwa-tpage-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 22px);
+}
+
+.nuwa-tpage-step-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 2.2vw, 26px);
+  border-radius: 20px;
+  border: 1px solid rgba(var(--rgb-nude), 0.95);
+  background: linear-gradient(180deg, var(--color-white) 0%, #fcf9f5 100%);
+  box-shadow: 0 12px 30px rgba(var(--rgb-burgundy), 0.06);
+  transition:
+    transform 0.35s var(--ease-luxury),
+    border-color 0.28s ease,
+    box-shadow 0.35s var(--ease-luxury);
+}
+
+.nuwa-tpage-step-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(var(--rgb-gold), 0.92);
+  box-shadow: 0 20px 44px rgba(var(--rgb-burgundy), 0.12);
+}
+
+.nuwa-tpage-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.nuwa-tpage-step-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background-color: var(--color-burgundy);
+  color: var(--color-gold);
+}
+
+.nuwa-tpage-step-num {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(var(--rgb-burgundy), 0.42);
+}
+
+.nuwa-tpage-step-card h3 {
+  color: var(--color-burgundy);
+  font-family: var(--font-display);
+  font-size: clamp(1.12rem, 1.45vw, 1.3rem);
+  font-weight: 600;
+  line-height: 1.24;
+}
+
+.nuwa-tpage-step-card p {
+  margin-top: 8px;
+  color: rgba(var(--rgb-charcoal), 0.78);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+/* Treatment Detail Dialog Extra Box */
+.nuwa-tpage-dialog-box {
+  margin-top: 20px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background-color: var(--color-ivory);
+  border: 1px solid rgba(var(--rgb-nude), 0.95);
+}
+
+.nuwa-tpage-dialog-box h3 {
+  color: var(--color-burgundy);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.nuwa-tpage-dialog-plan {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(var(--rgb-nude), 0.85);
+  color: rgba(var(--rgb-charcoal), 0.86);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nuwa-tpage-hero .nuwa-tpage-header h1,
+  .nuwa-tpage-hero .nuwa-tpage-header p {
+    opacity: 0;
+  }
+
+  .nuwa-tpage-hero.is-inview .nuwa-tpage-header h1 {
+    animation: nuwaDoctorsHeadingIn 0.75s var(--ease-luxury) both;
+  }
+
+  .nuwa-tpage-hero.is-inview .nuwa-tpage-header p {
+    animation: nuwaDoctorsFadeUp 0.75s var(--ease-luxury) 0.16s both;
+  }
+
+  .nuwa-tpage-hero.is-inview .nuwa-doctors-underline-path,
+  .nuwa-tpage-process.is-inview .nuwa-doctors-underline-path {
+    animation: nuwaDoctorsUnderlineDraw 0.72s var(--ease-luxury) 0.42s forwards;
+  }
+
+  .nuwa-tpage-catalog .nuwa-tpage-card {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .nuwa-tpage-catalog.is-inview .nuwa-tpage-card {
+    opacity: 1;
+    transform: translateY(0);
+    animation: nuwaConsultationBorder 6s linear infinite;
+    transition:
+      opacity 0.7s var(--ease-luxury) var(--tcard-delay, 0s),
+      transform 0.7s var(--ease-luxury) var(--tcard-delay, 0s),
+      box-shadow 0.36s var(--ease-luxury);
+  }
+
+  .nuwa-tpage-catalog.is-inview .nuwa-tpage-card:nth-child(3n + 2) {
+    animation-delay: -2s;
+  }
+
+  .nuwa-tpage-catalog.is-inview .nuwa-tpage-card:nth-child(3n) {
+    animation-delay: -4s;
+  }
+
+  .nuwa-tpage-catalog.is-inview .nuwa-tpage-card:hover {
+    transform: translateY(-6px);
+    transition-delay: 0s;
+  }
+
+  .nuwa-tpage-process .nuwa-tpage-process-header,
+  .nuwa-tpage-process .nuwa-tpage-step-card {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .nuwa-tpage-process.is-inview .nuwa-tpage-process-header {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.72s var(--ease-luxury) 0.06s, transform 0.72s var(--ease-luxury) 0.06s;
+  }
+
+  .nuwa-tpage-process.is-inview .nuwa-tpage-step-card {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 0.7s var(--ease-luxury) var(--step-delay, 0s),
+      transform 0.7s var(--ease-luxury) var(--step-delay, 0s),
+      border-color 0.28s ease,
+      box-shadow 0.35s var(--ease-luxury);
+  }
+}
+
+@media (max-width: 1024px) {
+  .nuwa-tpage-hero {
+    padding-top: 60px;
+  }
+
+  .nuwa-tpage-spotlight {
+    grid-template-columns: 1fr;
+  }
+
+  .nuwa-tpage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nuwa-tpage-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .nuwa-tpage-container {
+    padding-inline: 16px;
+  }
+
+  .nuwa-tpage-hero {
+    padding: 40px 0 28px;
+  }
+
+  .nuwa-tpage-header h1,
+  .nuwa-tpage-process-heading {
+    margin-top: 12px;
+    font-size: clamp(1.65rem, 5.4vw, 2rem);
+    font-weight: 600;
+  }
+
+  .nuwa-tpage-header p {
+    margin-top: 14px;
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+
+  .nuwa-tpage-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    left: auto;
+    transform: none;
+    gap: 5px;
+    padding: 5px;
+  }
+
+  .nuwa-tpage-tab {
+    width: 100%;
+    padding: 8px 6px;
+    gap: 5px;
+    font-size: 0.78rem;
+  }
+
+  .nuwa-tpage-tab-suffix {
+    display: none;
+  }
+
+  .nuwa-tpage-tab-count {
+    min-width: 20px;
+    height: 20px;
+    font-size: 0.68rem;
+  }
+
+  .nuwa-tpage-catalog {
+    padding: 28px 0 52px;
+  }
+
+  .nuwa-tpage-grid,
+  .nuwa-tpage-steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nuwa-tpage-process {
+    padding: 48px 0 56px;
+  }
+}
+
+@media (max-width: 640px) and (min-height: 480px) and (prefers-reduced-motion: no-preference) {
+  .nuwa-tpage-catalog,
+  .nuwa-tpage-process {
+    overflow: clip;
+  }
+
+  .nuwa-tpage-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-bottom: 44px;
+  }
+
+  .nuwa-tpage-card {
+    position: sticky;
+    top: calc(74px + min(var(--tcard-stack-index, 0), 4) * 9px);
+    z-index: calc(1 + var(--tcard-stack-index, 0));
+    flex-shrink: 0;
+    box-shadow:
+      0 16px 34px rgba(var(--rgb-burgundy), 0.16),
+      0 0 18px rgba(var(--rgb-gold), 0.24);
+  }
+
+  .nuwa-tpage-card:focus-within {
+    z-index: 30;
+  }
+
+  .nuwa-tpage-catalog.is-inview .nuwa-tpage-card:hover {
+    transform: translateY(0);
+  }
+
+  .nuwa-tpage-steps-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 32px;
+  }
+
+  .nuwa-tpage-step-card {
+    position: sticky;
+    top: calc(74px + var(--tstep-stack, 0) * 12px);
+    z-index: calc(1 + var(--tstep-stack, 0));
+    flex-shrink: 0;
+  }
+
+  .nuwa-tpage-step-card:nth-child(2) { --tstep-stack: 1; }
+  .nuwa-tpage-step-card:nth-child(3) { --tstep-stack: 2; }
+  .nuwa-tpage-step-card:nth-child(4) { --tstep-stack: 3; }
+}

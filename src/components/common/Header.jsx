@@ -4,8 +4,9 @@ import nuwaLogo from '../../assets/nuwaclinicLogo.png';
 import { ConsultationTrigger } from './ConsultationModal';
 
 const TREATMENT_LINKS = [
+  { label: 'All Treatments', href: '/treatments' },
   { label: 'Hair Transplant', href: '/treatments/hair-transplant' },
-  { label: 'Hair Treatments', href: '/treatments' },
+  { label: 'Hair Treatments', href: '/treatments/hair-fall-treatment' },
   { label: 'Skin Treatments', href: '/treatments/acne-treatment' },
   { label: 'Laser Treatments', href: '/treatments/laser-skin-treatment' },
   { label: 'Aesthetic Treatments', href: '/treatments/lip-fillers' },
@@ -137,7 +138,7 @@ const Header = ({ activePath = '/' }) => {
                   >
                     <button
                       type="button"
-                      className="nuwa-nav-link nuwa-dropdown-trigger"
+                      className={`nuwa-nav-link nuwa-dropdown-trigger ${activePath === '/treatments' ? 'is-active' : ''}`}
                       aria-expanded={desktopDropdownOpen}
                       aria-haspopup="true"
                       onClick={() => setDesktopDropdownOpen((prev) => !prev)}
